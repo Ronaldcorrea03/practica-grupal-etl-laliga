@@ -1,0 +1,300 @@
+---
+title: "Resumen Ejecutivo · Producción Ofensiva en LaLiga 2026-27"
+subtitle: "Lectura táctica y de plantilla para cuerpo técnico (corte al 26/11/2026)"
+author: "Alejandro Fernández Fraile, Ivan Liu Chang y Ronald Snayder Correa Roncancio"
+date: "2026-11-26"
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 1.7cm
+      y: 1.6cm
+    fontsize: 9.8pt
+    toc: false
+    number-sections: false
+execute:
+  echo: false
+  warning: false
+  message: false
+jupyter: python3
+---
+
+```{python}
+from pathlib import Path
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+res = Path("resultados")
+equipos = pd.read_csv(res / "resumen_equipos.csv")
+xg = pd.read_csv(res / "xg_equipos.csv")
+jugadores = pd.read_csv(res / "resumen_jugadores.csv")
+consolidado = pd.read_parquet(res / "consolidado.parquet")
+
+activos = consolidado.loc[consolidado["PJ"] > 0].copy()
+eq_jug = activos.groupby("id_jugador", as_index=False)["Equipo"].first()
+campo = (
+    jugadores.loc[(jugadores["Pos"] != "Goalkeeper") & (jugadores["Min"] >= 270)]
+    .merge(eq_jug, on="id_jugador", how="left")
+    .copy()
+)
+campo_ga = campo.loc[campo["GA90"] > 0].copy()
+
+media_gf = equipos["GF_partido"].mean()
+media_gc = equipos["GC_partido"].mean()
+media_min = campo_ga["Min"].mean()
+media_ga90 = campo_ga["GA90"].mean()
+```
+
+## 1. Contexto del problema, fuentes y métricas clave
+
+Este resumen traslada al lenguaje de cuerpo técnico los hallazgos del proceso ETL realizado sobre **LaLiga 2026-27** con datos extraídos el **26/11/2026**. El objetivo es evaluar cómo atacan y defienden los **20 equipos** y cuánto aportan realmente los futbolistas de campo, evitando el sesgo habitual de los totales acumulados que premian a quien acumula más jornadas o minutos disputados.
+
+Para construir esta foto del campeonato combinamos dos fuentes complementarias en un único flujo reproducible:
+
+- **Transfermarkt** (vía *web scraping* en `extraer.py`): clasificación y fichas de los **20 clubes** (`636` registros de plantilla, `496` participaciones activas / `494` futbolistas únicos con minutos y `13–14` jornadas en tabla según el equipo).
+- **Football-Data** (`SP1.csv`): resultados, remates y goles esperados por equipo y partido (`129` encuentros jugados, es decir, `12–13` partidos por club con `xG` y `Tiros`).
+
+Cuatro métricas sencillas guían toda la lectura deportiva:
+
+- **`GA90` (mínimo 270 minutos):** suma de goles y asistencias cada 90 minutos en jugadores de campo. Exigir al menos tres partidos completos evita que una racha aislada en 30 minutos infle la media de un futbolista.
+- **`xG_tiro`:** peligro medio por remate (`xG / Tiros`). Indica si el equipo finaliza desde zonas francas dentro del área o abusa de tiros lejanos y forzados.
+- **`Balance_xG`:** diferencia entre las ocasiones creadas y concedidas por partido (`xG - xGA`), útil para ver quién domina realmente las áreas más allá de un día afortunado.
+- **`Balance_gol_xG`:** diferencia entre goles reales y esperados por partido (`GF_partido - xG_partido`). Ayuda a detectar equipos en racha de acierto frente a otros que generan ocasiones pero las están fallando.
+
+---
+
+## 2. Hallazgos principales en equipos y jugadores
+
+### Equilibrio colectivo, calidad de ocasión y eficacia
+
+Con una media liguera de **`1,46` goles marcados** y **`1,45` encajados** por partido en la tabla de clasificación, los 20 clubes se reparten en cuatro perfiles tácticos muy definidos:
+
+- **Equipos completos (atacan bien y encajan poco):** **FC Barcelona** (`3,92` GF y `1,15` GC por partido; balance `+2,77`), **Real Madrid** (`2,54` GF y `0,85` GC, la mejor defensa real del campeonato; balance `+1,69`) y **Atlético de Madrid** (`2,07` GF y `0,86` GC; balance `+1,21`). En el mismo cuadrante entran también **Athletic Bilbao** (`1,46` GF, `1,15` GC) y **Real Betis** (`1,50` GF, `1,21` GC).
+- **Calidad de disparo y definición (`xg_equipos.csv`):** el **FC Barcelona** remata desde las mejores posiciones (`0,155` xG/tiro y `3,24` xG/partido) y lidera el acierto sobre lo esperado (`Balance_gol_xG = +0,68`, `51` goles con `42,10` xG). También convierten por encima de sus ocasiones **Sevilla FC** (`+0,21`) y **Atlético de Madrid** (`+0,19`), mientras el **Real Madrid** clava su producción esperada (`2,54` GF frente a `2,56` xG/partido, `-0,03`). En el lado opuesto aparecen **Villarreal CF** (`1,86` xG/partido pero `1,46` GF, `-0,40`), **CA Osasuna** (`-0,39`) y **Athletic Bilbao** (`-0,38`), equipos que llegan con peligro pero están perdonando más de lo normal.
+- **Bloques defensivos, ida y vuelta y equipos en apuros:** **Celta de Vigo** (`0,85` GF, `0,92` GC) y **RCD Espanyol Barcelona** (`1,08` GF, `1,08` GC) cierran bien su portería pero les cuesta hacer gol. **Racing Santander** (`1,64` GF, `2,36` GC) es el equipo más abierto de LaLiga, además del más joven entre sus jugadores activos (`24,21` años de media) y el que más rota (`28` futbolistas distintos frente a `22` del **Deportivo Alavés**). En la zona crítica sufren **Getafe CF** (`0,62` GF/partido y la menor claridad de remate, `0,067` xG/tiro), **Valencia CF** (`0,69` GF, `1,54` GC) y **Málaga CF** (`0,86` GF, `2,00` GC).
+
+```{python}
+def clasificar_perfil(fila):
+    if fila["GF_partido"] >= media_gf and fila["GC_partido"] <= media_gc:
+        return "Equipos completos"
+    elif fila["GF_partido"] < media_gf and fila["GC_partido"] <= media_gc:
+        return "Bloques defensivos"
+    elif fila["GF_partido"] >= media_gf and fila["GC_partido"] > media_gc:
+        return "Ida y vuelta"
+    return "Sufren en ambas áreas"
+
+eq_plot = equipos.copy()
+eq_plot["Perfil"] = eq_plot.apply(clasificar_perfil, axis=1)
+
+sns.set_style("whitegrid")
+fig, ax = plt.subplots(figsize=(8.4, 4.35), dpi=180)
+
+paleta = {
+    "Equipos completos": "#2f855a",
+    "Bloques defensivos": "#2b6cb0",
+    "Ida y vuelta": "#dd6b20",
+    "Sufren en ambas áreas": "#c53030",
+}
+sns.scatterplot(
+    data=eq_plot,
+    x="GF_partido",
+    y="GC_partido",
+    hue="Perfil",
+    palette=paleta,
+    s=72,
+    edgecolor="white",
+    linewidth=0.7,
+    legend=False,
+    zorder=4,
+    ax=ax,
+)
+
+ax.axvline(media_gf, color="#2f855a", linestyle="--", linewidth=1.1, label=f"Media GF ({media_gf:.2f}/partido)")
+ax.axhline(media_gc, color="#c53030", linestyle="--", linewidth=1.1, label=f"Media GC ({media_gc:.2f}/partido)")
+ax.invert_yaxis()
+
+x_min, x_max = eq_plot["GF_partido"].min(), eq_plot["GF_partido"].max()
+y_min, y_max = eq_plot["GC_partido"].min(), eq_plot["GC_partido"].max()
+ax.set_xlim(x_min - 0.36, x_max + 0.56)
+ax.set_ylim(y_max + 0.30, max(0.45, y_min - 0.28))
+
+puntos_xy = list(zip(eq_plot["GF_partido"], eq_plot["GC_partido"]))
+cajas = []
+candidatos = [
+    (0.06, 0.00), (-0.06, 0.00),
+    (0.06, -0.055), (0.06, 0.055), (-0.06, -0.055), (-0.06, 0.055),
+    (0.07, -0.115), (0.07, 0.115), (-0.07, -0.115), (-0.07, 0.115),
+    (0.08, -0.175), (0.08, 0.175), (-0.08, -0.175), (-0.08, 0.175),
+    (0.20, -0.08), (0.20, 0.08), (-0.20, -0.08), (-0.20, 0.08),
+]
+
+for _, fila in eq_plot.sort_values(["GC_partido", "GF_partido"]).iterrows():
+    px, py = fila["GF_partido"], fila["GC_partido"]
+    nombre = fila["Equipo"].replace("RCD Espanyol Barcelona", "RCD Espanyol").replace("Real Betis Balompié", "Real Betis")
+    ancho = len(nombre) * 0.029
+    alto = 0.085
+    elegido = None
+    for dx, dy in candidatos:
+        tx, ty = px + dx, py + dy
+        ha = "left" if dx >= 0 else "right"
+        x0 = tx if ha == "left" else tx - ancho
+        x1 = tx + ancho if ha == "left" else tx
+        y0, y1 = ty - alto / 2, ty + alto / 2
+        if x0 < ax.get_xlim()[0] + 0.03 or x1 > ax.get_xlim()[1] - 0.03:
+            continue
+        pisa_pto = any((x0 - 0.03 <= ox <= x1 + 0.03) and (y0 - 0.025 <= oy <= y1 + 0.025) for ox, oy in puntos_xy)
+        pisa_txt = any(not (x1 < bx0 or x0 > bx1 or y1 < by0 or y0 > by1) for bx0, bx1, by0, by1 in cajas)
+        if not pisa_pto and not pisa_txt:
+            elegido = (tx, ty, ha, x0, x1, y0, y1)
+            break
+    if elegido is None:
+        tx, ty, ha = px + 0.06, py + 0.19, "left"
+        x0, x1, y0, y1 = tx, tx + ancho, ty - alto / 2, ty + alto / 2
+    else:
+        tx, ty, ha, x0, x1, y0, y1 = elegido
+    cajas.append((x0, x1, y0, y1))
+    ax.annotate(
+        nombre,
+        xy=(px, py),
+        xytext=(tx, ty),
+        fontsize=6.8,
+        ha=ha,
+        va="center",
+        color="#1a202c",
+        bbox=dict(boxstyle="square,pad=0.08", facecolor="white", edgecolor="none", alpha=0.85),
+        arrowprops=dict(arrowstyle="-", color="#94a3b8", lw=0.6, shrinkA=0, shrinkB=3),
+        zorder=5,
+    )
+
+ax.text(0.985, 0.975, "EQUIPOS COMPLETOS\n(Mucho gol, poco encajado)", transform=ax.transAxes, ha="right", va="top", fontsize=6.8, fontweight="bold", color="#276749", bbox=dict(boxstyle="round,pad=0.28", facecolor="#f0fff4", edgecolor="#9ae6b4"))
+ax.text(0.015, 0.975, "BLOQUES DEFENSIVOS\n(Encajan poco, les cuesta marcar)", transform=ax.transAxes, ha="left", va="top", fontsize=6.8, fontweight="bold", color="#2b6cb0", bbox=dict(boxstyle="round,pad=0.28", facecolor="#ebf8ff", edgecolor="#90cdf4"))
+ax.text(0.985, 0.025, "IDA Y VUELTA\n(Mucho gol a favor y en contra)", transform=ax.transAxes, ha="right", va="bottom", fontsize=6.8, fontweight="bold", color="#c05621", bbox=dict(boxstyle="round,pad=0.28", facecolor="#fffaf0", edgecolor="#fbd38d"))
+ax.text(0.015, 0.025, "SUFREN EN AMBAS ÁREAS\n(Marcan poco y encajan mucho)", transform=ax.transAxes, ha="left", va="bottom", fontsize=6.8, fontweight="bold", color="#c53030", bbox=dict(boxstyle="round,pad=0.28", facecolor="#fff5f5", edgecolor="#feb2b2"))
+
+ax.set_xlabel("Goles marcados por partido (GF_partido)", fontsize=9)
+ax.set_ylabel("Goles encajados por partido (arriba = mejor defensa)", fontsize=9)
+ax.set_title("Equilibrio ataque-defensa en LaLiga 2026-27 (corte al 26/11/2026)", fontsize=10.5, fontweight="bold", pad=22)
+ax.tick_params(labelsize=8)
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.005), ncol=2, frameon=True, fontsize=7.5)
+ax.grid(True, linestyle=":", alpha=0.5)
+plt.tight_layout()
+plt.show()
+```
+
+### Rendimiento individual: titulares fijos frente a revulsivos
+
+De los **`325` jugadores de campo** con al menos **`270` minutos**, **`216`** registran algún gol o asistencia (`GA >= 1`). Las medias de este grupo —**`715` minutos** (`714,7`) y **`0,37` G+A cada 90 minutos** (`0,372`)— separan dos perfiles ofensivos muy distintos para el entrenador:
+
+- **Titulares determinantes (`Min >= 715` y alto `GA90`):** **Raphinha** (FC Barcelona, `903` min, `15` G + `3` A, `1,79` GA90), **Lamine Yamal** (FC Barcelona, `1.085` min, `10` G + `9` A, `1,58` GA90), **Fermín López** (FC Barcelona, `844` min, `8` G + `5` A, `1,39` GA90), **Kylian Mbappé** (Real Madrid, `1.165` min, `13` G + `3` A, `1,24` GA90), **Yassir Zabiri** (Racing Santander, `980` min, `12` G + `1` A, `1,19` GA90) y **Álex Baena** (Atlético de Madrid, `889` min, `6` G + `4` A, `1,01` GA90). Sostienen una carga física alta sin perder frecuencia de gol ni de último pase.
+- **Revulsivos y segunda unidad de impacto (`270 <= Min < 715`):** **Mariano Díaz** (Deportivo Alavés, `489` min, `4` G + `4` A, `1,47` GA90), **Jonathan David** (Atlético de Madrid, `366` min, `3` G + `2` A, `1,23` GA90), **Job Ochieng** (Real Sociedad, `313` min, `1` G + `3` A, `1,15` GA90), **Adrián Niño** (Málaga CF, `640` min, `7` G + `1` A, `1,12` GA90), **Isaac Romero** (Sevilla FC, `426` min, `3` G + `2` A, `1,06` GA90) y **Dani Olmo** (FC Barcelona, `370` min, `1` G + `3` A, `0,97` GA90). Ofrecen rendimiento inmediato en menos minutos, aunque conviene leer sus tasas sabiendo que parten de una muestra más corta.
+
+```{python}
+def clasificar_rol(fila):
+    if fila["Min"] >= media_min and fila["GA90"] >= media_ga90:
+        return "Titulares determinantes"
+    elif fila["Min"] < media_min and fila["GA90"] >= media_ga90:
+        return "Revulsivos de impacto"
+    elif fila["Min"] >= media_min and fila["GA90"] < media_ga90:
+        return "Titulares de aporte moderado"
+    return "Rotación ofensiva"
+
+cp = campo_ga.copy()
+cp["Rol"] = cp.apply(clasificar_rol, axis=1)
+
+sns.set_style("whitegrid")
+fig, ax = plt.subplots(figsize=(8.4, 4.2), dpi=180)
+
+paleta_rol = {
+    "Titulares determinantes": "#2f855a",
+    "Revulsivos de impacto": "#2b6cb0",
+    "Titulares de aporte moderado": "#718096",
+    "Rotación ofensiva": "#c53030",
+}
+sns.scatterplot(
+    data=cp,
+    x="Min",
+    y="GA90",
+    hue="Rol",
+    palette=paleta_rol,
+    s=34,
+    alpha=0.72,
+    edgecolor="white",
+    linewidth=0.4,
+    legend=False,
+    zorder=3,
+    ax=ax,
+)
+
+ax.axvline(media_min, color="#4a5568", linestyle="--", linewidth=1.1, label=f"Media minutos ({media_min:.0f} min)")
+ax.axhline(media_ga90, color="#c53030", linestyle="--", linewidth=1.1, label=f"Media ofensiva ({media_ga90:.2f} G+A/90)")
+
+destacados = [
+    ("Raphinha", (-6, 8), "right"),
+    ("Lamine Yamal", (-8, 8), "right"),
+    ("Fermín López", (-6, 6), "right"),
+    ("Kylian Mbappé", (0, -11), "center"),
+    ("Yassir Zabiri", (-6, -10), "right"),
+    ("Álex Baena", (8, -2), "left"),
+    ("Mariano Díaz", (6, 5), "left"),
+    ("Jonathan David", (6, 6), "left"),
+    ("Job Ochieng", (6, -4), "left"),
+    ("Adrián Niño", (-7, 8), "right"),
+    ("Isaac Romero", (6, -9), "left"),
+    ("Dani Olmo", (-6, -10), "right"),
+]
+
+for nombre, (ox, oy), ha in destacados:
+    fila = cp.loc[cp["Jugador"] == nombre]
+    if fila.empty:
+        continue
+    r = fila.iloc[0]
+    ax.annotate(
+        nombre,
+        xy=(r["Min"], r["GA90"]),
+        xytext=(ox, oy),
+        textcoords="offset points",
+        fontsize=6.6,
+        fontweight="bold" if r["GA90"] >= 1.19 else "normal",
+        ha=ha,
+        va="center",
+        color="#1a202c",
+        bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.82),
+        arrowprops=dict(arrowstyle="-", color="#94a3b8", lw=0.5, shrinkA=0, shrinkB=2.5),
+        zorder=5,
+    )
+
+ax.set_xlim(220, cp["Min"].max() + 90)
+ax.set_ylim(-0.08, cp["GA90"].max() * 1.17)
+
+ax.text(0.988, 0.975, "TITULARES DETERMINANTES\n(Muchos minutos, alto impacto)", transform=ax.transAxes, ha="right", va="top", fontsize=6.6, fontweight="bold", color="#276749", bbox=dict(boxstyle="round,pad=0.25", facecolor="#f0fff4", edgecolor="#9ae6b4"))
+ax.text(0.012, 0.975, "REVULSIVOS DE IMPACTO\n(Menos minutos, alto G+A/90)", transform=ax.transAxes, ha="left", va="top", fontsize=6.6, fontweight="bold", color="#2b6cb0", bbox=dict(boxstyle="round,pad=0.25", facecolor="#ebf8ff", edgecolor="#90cdf4"))
+ax.text(0.988, 0.025, "TITULARES DE APORTE MODERADO\n(Muchos minutos, menos G+A/90)", transform=ax.transAxes, ha="right", va="bottom", fontsize=6.6, fontweight="bold", color="#4a5568", bbox=dict(boxstyle="round,pad=0.25", facecolor="#f7fafc", edgecolor="#cbd5e0"))
+ax.text(0.012, 0.025, "ROTACIÓN OFENSIVA\n(Menos minutos, aporte puntual)", transform=ax.transAxes, ha="left", va="bottom", fontsize=6.6, fontweight="bold", color="#c53030", bbox=dict(boxstyle="round,pad=0.25", facecolor="#fff5f5", edgecolor="#feb2b2"))
+
+ax.set_xlabel("Minutos jugados en LaLiga 2026-27 (filtro >= 270 min)", fontsize=9)
+ax.set_ylabel("Goles + Asistencias cada 90 min (GA90)", fontsize=9)
+ax.set_title("Titulares determinantes vs. Revulsivos de impacto (216 jugadores de campo con G+A >= 1)", fontsize=10.3, fontweight="bold", pad=22)
+ax.tick_params(labelsize=8)
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.005), ncol=2, frameon=True, fontsize=7.5)
+ax.grid(True, linestyle=":", alpha=0.5)
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## 3. Aplicaciones prácticas para el cuerpo técnico
+
+1. **Preparar el rival mirando las ocasiones, no solo los goles:** antes de enfrentarse a **Villarreal CF** (`Balance_gol_xG = -0,40`) o **CA Osasuna** (`-0,39`), el cuerpo técnico no debería confiarse por sus cifras de gol actuales. Siguen pisando área y generando ocasiones de calidad; cuando regrese su puntería media, volverán a castigar errores defensivos. En cambio, ante **Getafe CF** (`0,067` xG/tiro) la prioridad pasa por impedir centros cómodos y vigilar el balón parado más que obsesionarse con tiros lejanos.
+2. **Adaptar el plan según el perfil de equilibrio:** frente a bloques cerrados que conceden poco (**Celta de Vigo**, **RCD Espanyol Barcelona**) conviene priorizar ataques pacientes, circulación rápida para mover ayudas y especial atención al balón parado, evitando pérdidas interiores que alimenten su contraataque. Ante equipos abiertos y con mucha rotación como **Racing Santander** (`2,36` GC/partido y `28` jugadores utilizados), el partido suele ofrecer espacios a la espalda para transiciones verticales y duelos en carrera.
+3. **Gestionar la carga propia y vigilar los cambios rivales:** los titulares fijos que ya rondan o superan los `900–1.165` minutos antes del parón navideño acumulan mucho desgaste en semanas con calendario comprimido. Apoyarse en rotaciones con producción contrastada permite dosificar minutos sin caer en la creación de peligro. De igual forma, en el plan defensivo de los últimos `25–30` minutos conviene tener marcajes y ayudas previstos cuando saltan del banquillo especialistas con más de `1,00` GA90 (**Mariano Díaz**, **Jonathan David**, **Job Ochieng** o **Isaac Romero**) frente a defensas cansadas o condicionadas por tarjeta.
+
+---
+
+## 4. Limitaciones del corte actual y repositorio reproducible
+
+- **Muestra todavía inicial (`13–14` jornadas, `129` partidos al 26/11/2026):** con apenas un tercio de liga disputado, las diferencias entre local y visitante o las rachas de conversión todavía están muy influidas por el calendario de cada club. Además, existe un pequeño desfase de cierre en algún partido suelto entre la tabla de Transfermarkt (`13–14` MP) y el CSV de Football-Data (`12–13` PJ), por lo que conviene no mezclar ambos cortes en una misma resta directa.
+- **Sensibilidad de las tasas por 90 minutos y nivel de detalle del `xG`:** aunque el filtro mínimo de `270` minutos elimina los casos más extremos, un registro de `GA90` construido en `310–490` minutos oscila mucho más ante una sola tarde brillante que el de un titular de `1.000` minutos. Por otro lado, los goles esperados disponibles están agregados por equipo y partido, sin desglose disparo a disparo por jugador, así que en lo individual no es posible separar todavía cuánto del `GA90` viene de generar grandes ocasiones y cuánto de una racha de definición.
+
+**Repositorio completo en GitHub (código ETL, cuadernos Quarto, datos y tablas exportadas):** [https://github.com/Ronaldcorrea03/practica-grupal-etl-laliga](https://github.com/Ronaldcorrea03/practica-grupal-etl-laliga)

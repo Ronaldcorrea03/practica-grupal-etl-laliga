@@ -1,0 +1,1092 @@
+---
+title: "Práctica de ETL · Producción ofensiva en LaLiga 2026-27"
+author: "Alejandro Fernández Fraile, Ivan Liu Chang y Ronald Snayder Correa Roncancio"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-tools: true
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+jupyter: python3
+---
+
+# Práctica de ETL: Producción ofensiva en LaLiga 2026-27
+
+## 1. Introducción
+
+### Descripción del tema elegido
+En este trabajo analizamos cuánto y cómo atacan los jugadores y los equipos de Primera División (**LaLiga 2026-27**) durante la parte de la temporada disputada hasta el **26/11/2026**. Para no quedarnos solo con los totales acumulados que favorecen a quien ha jugado más partidos o minutos, medimos el **aporte ofensivo cada 90 minutos** en los futbolistas de campo que han disputado al menos **270 minutos** (el equivalente a tres partidos completos), los goles por partido de cada equipo, la claridad media de sus remates (`xG` por tiro), la diferencia de ocasiones creadas y recibidas al jugar en casa frente a hacerlo fuera (`Balance_xG`) y si cada club marca más o menos goles de lo que cabría esperar por el peligro de sus ocasiones (`Balance_gol_xG`). Como la liga 2026-27 sigue en marcha, estos datos son una foto del momento extraída el 26/11/2026 y no resultados definitivos de final de curso.
+
+### Fuentes de datos
+Combinamos cuatro archivos en distintos formatos descargados el **26/11/2026** desde dos webs deportivas (**Transfermarkt** y **Football-Data**), relacionados mediante el identificador del club (`id_club`), el identificador del jugador (`id_jugador`) y el nombre homologado de cada equipo:
+
+- `data/clubes.xlsx` (**Excel**): identificador numérico del club (`id_club`), nombre oficial del equipo (`Equipo`) y enlace a su ficha de estadísticas de LaLiga 2026 (`ES1`), extraído de Transfermarkt mediante *web scraping*.
+- `data/jugadores.csv` (**CSV**): datos de cada futbolista por club (`id_club`, `id_jugador`, `Jugador`, `Pos`, `Edad`, `PJ`, `Gls`, `Ast`, `Min`), extraído de Transfermarkt mediante *web scraping*.
+- `data/clasificacion.parquet` (**Parquet**): partidos jugados (`MP`), goles a favor (`GF`) y goles en contra (`GC`) de cada equipo (`id_club`), extraído de Transfermarkt mediante *web scraping*.
+- `data/partidos.csv` (**CSV**): fecha del encuentro (`Date`), equipo local y visitante (`HomeTeam`, `AwayTeam`), goles finales (`FTHG`, `FTAG`), remates totales (`HS`, `AS`) y goles esperados (`HxG`, `AxG`), descargado directamente en formato CSV desde [Football-Data](https://www.football-data.co.uk/mmz4281/2627/SP1.csv).
+
+Las columnas de `xG` y tiros en `partidos.csv` están resumidas por equipo y partido, mientras que `jugadores.csv` recoge lo que lleva acumulado cada futbolista en la competición según las fichas extraídas.
+
+### Objetivos del análisis
+1. Cargar, limpiar y unir datos deportivos de varias fuentes y formatos (`CSV`, `XLSX` y `Parquet`) en un proceso ordenado y comprobable paso a paso.
+2. Crear indicadores fáciles de comparar entre jugadores y equipos (`GA90`, `GF_partido`, `GC_partido`, `Balance_partido`, `xG_tiro`, `xG_partido`, `Balance_xG` y `Balance_gol_xG`), exigiendo un mínimo de participación (`PJ > 0` y `Min >= 270` en jugadores de campo) para que pocos minutos no distorsione los promedios.
+3. Responder preguntas claras sobre el juego mediante gráficos fáciles de leer (`matplotlib`, `seaborn` y `plotly.express`) y consultas directas, guardando las tablas finales en archivos reutilizables.
+
+---
+
+## 2. Organización y Gestión del Proyecto
+
+### Organización del equipo y colaboración
+* **Reparto equilibrado por fases:** Los tres integrantes participamos de forma conjunta y equilibrada en todas las etapas del proyecto (definición de las preguntas, revisión de la descarga desde Transfermarkt y Football-Data, limpieza y transformación en Python, cruces y agrupaciones, elaboración de gráficos y redacción de conclusiones). 
+* **Dinámica de colaboración:** Trabajamos de forma coordinada sobre un mismo proyecto en Positron y Quarto (`.qmd`), acordando desde el inicio los nombres de las variables, las claves de unión (`id_club`, `id_jugador` y nombres de equipos) y los archivos de salida. 
+* **Repositorio del proyecto en GitHub:** Todo el código fuente, los datos del corte y las tablas de salida están disponibles en [https://github.com/Ronaldcorrea03/practica-grupal-etl-laliga](https://github.com/Ronaldcorrea03/practica-grupal-etl-laliga).
+
+### Gestión de código y dificultades encontradas
+Trabajamos en Quarto (`.qmd`) dentro de Positron avanzando paso a paso y comprobando el tamaño, los tipos de datos y los valores vacíos en cada bloque mediante impresiones de control y comprobaciones automáticas (`assert`). Durante el proceso resolvimos tres problemas principales:
+
+1. **Bloqueo al descargar directamente desde FBref (`HTTP 403`):** FBref bloqueó la lectura automática de sus tablas. Para solucionarlo, preparamos el script `extraer.py` (`requests` + `BeautifulSoup`) sobre Transfermarkt y guardamos una copia local de los datos descargados el **26/11/2026** dentro de `data/`, asegurando que los tres trabajemos sobre exactamente la misma muestra sin depender de internet al ejecutar el cuaderno.
+2. **Textos, guiones y símbolos en las fichas de Transfermarkt:** Cuando un jugador todavía no ha debutado, la web escribe textos como `Not used during this season` o `Not in squad during this season`; cuando no tiene goles, asistencias o edad publicada pone un guion (`-`), y en los minutos añade apóstrofos (`'`) o puntos de millares (`.`). En la limpieza convertimos esos textos y guiones de recuento en ceros (`0`), dejamos la edad desconocida como dato vacío (`pd.NA`) para no falsear la media de edad y quitamos los símbolos antes de pasarlos a número.
+3. **Comparar en igualdad de condiciones y sin mezclar fechas:** Si un jugador disputa solo 30 minutos y da una asistencia, su media por 90 minutos saldría disparada sin reflejar su temporada real; por eso pedimos al menos `270` minutos en jugadores de campo. Además, los cálculos de tiros y goles esperados (`xG`) se hacen sobre su propio corte de `partidos.csv` para que todos los datos correspondan exactamente a los mismos encuentros.
+
+### Funciones desarrolladas
+Creamos **dos funciones propias** para no repetir código de limpieza ni fórmulas:
+1. `limpiar_recuento(serie)`: limpia espacios, cambia los guiones (`-`) por ceros (`"0"`), quita apóstrofos (`'`) y puntos de millares (`.`) y convierte la columna a número.
+2. `por_90(acciones, minutos)`: calcula cuántas acciones logra un jugador cada 90 minutos (`90 * acciones / minutos`), devolviendo un valor vacío (`NaN`) si los minutos son cero o negativos para evitar errores de división.
+
+```{python}
+import pandas as pd      # Lectura, limpieza, unión y resumen de tablas
+
+def limpiar_recuento(serie):
+    texto = serie.astype("string").str.strip().replace("-", "0")  # 1. Pasar a texto, quitar espacios sobrantes y cambiar guiones por cero
+    texto = texto.str.replace("'", "", regex=False).str.replace(".", "", regex=False)  # 2. Quitar apóstrofos de los minutos y puntos de separación de miles
+    return pd.to_numeric(texto, errors="raise")   # 3. Convertir a número y avisar si queda algún valor no válido
+
+def por_90(acciones, minutos):
+    return 90 * acciones / minutos.where(minutos > 0)  # Calcular la media cada 90 minutos evitando dividir entre cero
+```
+
+---
+
+## 3. Extracción de Datos
+
+### Carga de datos
+Para reunir los datos de **LaLiga 2026-27** (extraídos el **26/11/2026**) combinamos dos mecanismos de obtención según cómo publica la información cada web:
+
+1. **Extracción web (*web scraping*) desde Transfermarkt:** Como Transfermarkt muestra las plantillas y la clasificación dentro de tablas HTML de la página web (y no como un archivo descargable directo), programamos el script **`extraer.py`** (incluido también en la carpeta principal del proyecto) usando dos herramientas estándar de Python:
+   - **`requests`**: se conecta a las páginas web y comprueba que respondan sin error antes de leerlas.
+   - **`BeautifulSoup` (`bs4`)**: lee el código HTML de cada página y localiza las filas y celdas de las tablas (`table.items`) para extraer clubes, jugadores y clasificación.
+   Para no saturar el servidor ni sufrir bloqueos, el script espera un segundo entre equipos (`time.sleep(1)`), comprueba con `assert` que estén los 20 clubes de Primera División y guarda una copia local en `data/` en tres formatos distintos (`clubes.xlsx`, `jugadores.csv` y `clasificacion.parquet`).
+
+2. **Descarga directa desde Football-Data:** A diferencia de Transfermarkt, Football-Data sí ofrece un archivo tabular listo para descargar directamente en formato **CSV** desde su enlace público (`https://www.football-data.co.uk/mmz4281/2627/SP1.csv`), por lo que no necesita *web scraping* sobre HTML y se guarda directamente como `data/partidos.csv`.
+
+El siguiente bloque muestra el código completo utilizado el 26/11/2026 para extraer y guardar los datos de Transfermarkt. Lleva la etiqueta `#| eval: false` para que Quarto lo enseñe como documentación en el informe sin volver a conectarse a internet cada vez que lo ejecutamos:
+
+```{python}
+#| eval: false
+from pathlib import Path          # Manejo de rutas y carpetas
+import re                         # Búsqueda de identificadores numéricos dentro de las URL
+import time                       # Pausas de espera entre peticiones a la web
+import pandas as pd               # Creación y guardado de tablas en Excel, CSV y Parquet
+import requests                   # Descarga del contenido HTML de las páginas web
+from bs4 import BeautifulSoup     # Lectura de etiquetas HTML para extraer tablas y enlaces
+
+# Definir la carpeta de destino y las direcciones web de LaLiga 2026/27 (ES1) en Transfermarkt
+DATA = Path("data")
+BASE = "https://www.transfermarkt.com"
+LIGA = BASE + "/laliga/startseite/wettbewerb/ES1/saison_id/2026"
+TABLA = LIGA.replace("startseite", "tabelle")
+
+def filas(url):
+    """Descarga una página web y devuelve las celdas de cada fila de su tabla principal."""
+    respuesta = requests.get(url, timeout=35)
+    respuesta.raise_for_status()  # Detener el proceso si la página devuelve un error HTTP
+    pagina = BeautifulSoup(respuesta.content, "html.parser")
+    tabla = pagina.select_one("table.items")
+    if tabla is None:
+        raise ValueError(f"No aparece la tabla esperada en {url}")
+    # Quedarnos solo con las filas directas del cuerpo principal de la tabla
+    return [
+        fila.find_all("td", recursive=False)
+        for fila in tabla.select("tbody > tr")
+        if fila.parent.parent == tabla
+    ]
+
+def extraer():
+    """Descarga los 20 clubes, sus plantillas y la clasificación, y los guarda en data/."""
+    clubes, jugadores, clasificacion = [], [], []
+
+    # 1. Recorrer el listado de clubes y entrar en la ficha de rendimiento de cada plantilla
+    for c in filas(LIGA):
+        enlace = c[0].a
+        slug, club = re.search(r"/([^/]+)/startseite/verein/(\d+)", enlace["href"]).groups()
+        url = f"{BASE}/{slug}/leistungsdaten/verein/{club}/plus/1?reldata=ES1%262026"
+        clubes.append(dict(id_club=club, Equipo=enlace["title"], fuente=url))
+
+        # Extraer los datos individuales de cada futbolista del equipo
+        for j in filas(url):
+            ficha = j[1].select_one('a[href*="/profil/spieler/"]')
+            if ficha is None:
+                continue
+            valor = lambda i: j[i].get_text(strip=True)
+            jugadores.append(
+                dict(
+                    id_club=club,
+                    id_jugador=ficha["href"].split("/")[-1],
+                    Jugador=ficha["title"],
+                    Pos=j[1].select("tr")[-1].get_text(strip=True),
+                    Edad=valor(2),
+                    PJ=valor(5),
+                    Gls=valor(6),
+                    Ast=valor(7),
+                    Min=valor(14),
+                )
+            )
+        time.sleep(1)  # Pausa de cortesía de 1 segundo antes de pasar al siguiente club
+
+    # 2. Extraer partidos jugados, goles a favor y goles en contra de la tabla clasificatoria
+    for c in filas(TABLA):
+        club = re.search(r"/verein/(\d+)", c[1].a["href"])[1]
+        gf, gc = c[7].get_text(strip=True).split(":")
+        clasificacion.append(dict(id_club=club, MP=c[3].get_text(strip=True), GF=gf, GC=gc))
+
+    # 3. Comprobar que los 20 clubes estén completos en todas las tablas antes de guardar
+    assert len(clubes) == len(clasificacion) == 20 and len({j["id_club"] for j in jugadores}) == 20
+
+    # 4. Guardar cada tabla en su formato correspondiente dentro de data/
+    DATA.mkdir(exist_ok=True)
+    pd.DataFrame(clubes).to_excel(DATA / "clubes.xlsx", index=False)
+    pd.DataFrame(jugadores).to_csv(DATA / "jugadores.csv", index=False)
+    pd.DataFrame(clasificacion).to_parquet(DATA / "clasificacion.parquet", index=False)
+
+
+if __name__ == "__main__":
+    extraer()
+```
+
+Una vez guardados los cuatro archivos en `data/` desde el **26/11/2026**, los cargamos en Python usando la función adecuada para cada formato (`Excel`, `CSV` y `Parquet`), asegurando que todo el equipo analice exactamente el mismo corte temporal:
+
+```{python}
+from pathlib import Path     # Manejo de rutas y carpetas
+
+data = Path("data")    # Carpeta local donde están guardados los archivos extraídos el 26/11/2026
+print("Corte de datos extraído el: 26/11/2026")
+
+# Cargar cada tabla según su formato de archivo
+clubes = pd.read_excel(data / "clubes.xlsx")
+jugadores = pd.read_csv(data / "jugadores.csv")
+tabla = pd.read_parquet(data / "clasificacion.parquet")
+partidos = pd.read_csv(data / "partidos.csv")
+```
+
+### Exploración inicial
+Revisamos el tamaño (`filas, columnas`), los nombres de las columnas y las primeras filas de cada tabla para comprobar que todos los archivos se han leído correctamente antes de limpiarlos:
+
+```{python}
+# Mostrar dimensiones, columnas y las 3 primeras filas de cada fuente
+for nombre, df in [
+    ("Clubes", clubes),
+    ("Jugadores", jugadores),
+    ("Clasificación", tabla),
+    ("Partidos", partidos),
+]:
+    print(nombre, df.shape, df.columns.tolist())
+    display(df.head(3))
+```
+
+---
+
+## 4. Pre-procesamiento
+
+### Limpieza
+Limpiamos la tabla `jugadores`: quitamos filas repetidas, pasamos a `"0"` los textos de jugadores que aún no han participado, limpiamos con `limpiar_recuento` las columnas `Min`, `Gls`, `Ast` y `PJ`, y convertimos `Edad` a número dejando los guiones (`-`) como datos ausentes (`pd.NA`) para no inventar edades. Después comprobamos con `assert` que no hay jugadores duplicados dentro de un mismo club ni valores vacíos en las cifras de juego.
+
+```{python}
+# 1. Crear una copia limpia y eliminar filas exactamente duplicadas
+jugadores = jugadores.drop_duplicates().copy()
+
+# 2. Convertir los textos de jugadores sin participación a cero partidos jugados
+jugadores["PJ"] = jugadores["PJ"].replace(
+    ["Not used during this season", "Not in squad during this season"],
+    "0",
+)
+# 3. Limpiar símbolos y convertir a número las columnas de minutos, goles, asistencias y partidos
+for col in ["Min", "Gls", "Ast", "PJ"]:
+    jugadores[col] = limpiar_recuento(jugadores[col])
+
+# 4. Convertir edad a número dejando los guiones como dato desconocido (NA)
+jugadores["Edad"] = pd.to_numeric(jugadores["Edad"].replace("-", pd.NA), errors="raise")
+
+# 5. Revisar cuántos valores vacíos quedan y verificar que no haya duplicados
+print("Valores nulos por columna tras limpiar:")
+print(jugadores.isna().sum())
+print("Registros duplicados por club y jugador:", jugadores.duplicated(["id_club", "id_jugador"]).sum())
+```
+
+### Transformación de fechas
+Convertimos la fecha de los partidos (`Date`, que viene en formato día/mes/año) y la fecha en la que descargamos los datos (**26/11/2026**) a formato fecha (`datetime`) para dejar bien situado el momento del estudio.
+
+```{python}
+# Pasar a formato fecha tanto el calendario de partidos como la fecha de extracción (26/11/2026)
+partidos["Date"] = pd.to_datetime(partidos["Date"], format="%d/%m/%Y")
+fecha = pd.to_datetime("26/11/2026", format="%d/%m/%Y")
+```
+
+### Transformaciones de texto
+Quitamos espacios sobrantes al principio y al final en `Jugador` y `Pos` para que no haya nombres o posiciones duplicadas por un espacio de más. 
+
+```{python}
+# Limpiar espacios en blanco al inicio y al final del nombre y de la posición
+for col in ["Jugador", "Pos"]:
+    jugadores[col] = jugadores[col].str.strip()
+```
+
+### Creación de variables derivadas
+En la clasificación (`tabla`), calculamos la media de goles marcados por partido (`GF_partido`), la media de goles encajados por partido (`GC_partido`) y la diferencia entre ambos (`Balance_partido`). Así podemos comparar equipos en igualdad de condiciones aunque alguno lleve un partido más o menos jugado.
+
+```{python}
+# Calcular promedios por partido y diferencia de goles en la clasificación
+tabla["GF_partido"] = tabla["GF"] / tabla["MP"]
+tabla["GC_partido"] = tabla["GC"] / tabla["MP"]
+tabla["Balance_partido"] = tabla["GF_partido"] - tabla["GC_partido"]
+```
+
+---
+
+## 5. Procesamiento y Análisis
+
+### Operaciones de `join`
+Unimos las tablas mediante un **left join** (`how="left"`): primero juntamos `tabla` con `clubes` usando `id_club` para añadir el nombre oficial de cada equipo (`Equipo`), y después cruzamos `jugadores` con `equipos[["id_club", "Equipo"]]` para que cada futbolista tenga el nombre de su club. Elegimos `how="left"` para no perder ningún jugador, y verificamos con `assert` que estén los 20 equipos de Primera División y que la suma total de goles a favor de la liga coincida con la de goles en contra.
+
+```{python}
+# 1. Unir la clasificación con el catálogo de clubes por id_club
+equipos = tabla.merge(clubes, on="id_club", how="left", validate="one_to_one")
+
+# 2. Añadir el nombre del club a cada jugador
+df_final = jugadores.merge(
+    equipos[["id_club", "Equipo"]],
+    on="id_club",
+    how="left",
+    validate="many_to_one",
+)
+# 3. Comprobar que están los 20 equipos, sin nulos y con goles cuadrados
+assert len(equipos) == 20 and equipos["Equipo"].notna().all()
+assert len(df_final) == len(jugadores) and df_final["Equipo"].notna().all()
+assert equipos["GF"].sum() == equipos["GC"].sum()
+
+# 4. Registrar la fecha de extracción (2026-11-26) en la tabla consolidada
+df_final["Fecha_consulta"] = fecha.strftime("%Y-%m-%d")
+```
+
+### Operaciones de `group by`
+Nos quedamos con los futbolistas que han jugado al menos un partido (`PJ > 0`) y agrupamos por `id_jugador` para sumar todos sus minutos (`Min`), goles (`Gls`) y asistencias (`Ast`) en la liga, conservando su nombre, edad y demarcación.
+
+```{python}
+# Filtrar futbolistas que hayan participado al menos en un encuentro
+activos = df_final.loc[df_final["PJ"] > 0].copy()
+
+# Agrupar por jugador para sumar minutos, goles y asistencias en la competición
+resumen = activos.groupby("id_jugador", as_index=False).agg(
+    Jugador=("Jugador", "first"),
+    Edad=("Edad", "first"),
+    Pos=("Pos", "first"),
+    Min=("Min", "sum"),
+    Gls=("Gls", "sum"),
+    Ast=("Ast", "sum"),
+)
+```
+
+### Cálculo de métricas
+Sumamos goles y asistencias (`GA = Gls + Ast`) y calculamos su media cada 90 minutos (`GA90`) con nuestra función `por_90`. Para que la comparación sea justa, creamos el grupo `campo` dejando fuera a los porteros (`Pos != "Goalkeeper"`) y exigiendo al menos `270` minutos jugados (tres partidos completos). También contamos cuántos jugadores activos hay de cada edad (`edades`).
+
+```{python}
+# Sumar goles + asistencias y calcular su promedio por cada 90 minutos
+resumen["GA"] = resumen["Gls"] + resumen["Ast"]
+resumen["GA90"] = por_90(resumen["GA"], resumen["Min"])
+
+campo = resumen.loc[(resumen["Pos"] != "Goalkeeper") & (resumen["Min"] >= 270)].copy()  # Quedarnos con jugadores de campo que lleven al menos 270 minutos jugados
+
+edades = resumen.groupby("Edad").size().rename("Jugadores")   # Contar cuántos jugadores activos hay por cada edad
+```
+
+### Cálculo de métricas avanzadas
+El archivo `partidos.csv` de Football-Data incluye los goles esperados (`HxG`, `AxG`), los tiros (`HS`, `AS`) y los goles reales (`FTHG`, `FTAG`) de cada encuentro. Para analizarlos bien, separamos cada partido en dos filas —una para el equipo que juega como `Local` y otra para el `Visitante`—, igualamos los nombres de los clubes con nuestro diccionario `alias`, comprobamos que todos cruzan con `id_club` y calculamos por equipo:
+- `Balance_xG`: diferencia entre el peligro generado (`xG` a favor) y el peligro concedido (`xG` en contra) en cada partido.
+- `xG_tiro`: claridad media de cada disparo (`xG / Tiros`). Cuanto más alto es este valor, más claras suelen ser las ocasiones desde las que remata el equipo.
+- `xG_partido` y `GF_partido`: goles esperados y goles reales por partido.
+- `Balance_gol_xG`: diferencia entre los goles que realmente marca el equipo por partido y los que se esperaban según sus ocasiones (`GF_partido - xG_partido`).
+
+```{python}
+# Diccionario para igualar los nombres abreviados de Football-Data con los de Transfermarkt
+alias = {
+    "Alaves": "Deportivo Alavés",
+    "Ath Bilbao": "Athletic Bilbao",
+    "Ath Madrid": "Atlético de Madrid",
+    "Barcelona": "FC Barcelona",
+    "Betis": "Real Betis Balompié",
+    "Celta": "Celta de Vigo",
+    "Elche": "Elche CF",
+    "Espanol": "RCD Espanyol Barcelona",
+    "Getafe": "Getafe CF",
+    "La Coruna": "Deportivo A Coruña",
+    "Levante": "Levante UD",
+    "Malaga": "Málaga CF",
+    "Osasuna": "CA Osasuna",
+    "Real Madrid": "Real Madrid",
+    "Santander": "Racing Santander",
+    "Sevilla": "Sevilla FC",
+    "Sociedad": "Real Sociedad",
+    "Valencia": "Valencia CF",
+    "Vallecano": "Rayo Vallecano",
+    "Villarreal": "Villarreal CF",
+}
+# Dividir cada partido en dos registros: uno para el equipo local y otro para el visitante
+local = partidos[["HomeTeam", "HxG", "AxG", "FTHG", "HS"]].copy()
+visitante = partidos[["AwayTeam", "AxG", "HxG", "FTAG", "AS"]].copy()
+local.columns = visitante.columns = ["Club", "xG", "xGA", "GF", "Tiros"]
+
+equipo_partido = pd.concat(
+    [local.assign(Condicion="Local"), visitante.assign(Condicion="Visitante")],
+    ignore_index=True,
+)
+# Homologar el nombre del club y comprobar que todos coinciden con id_club
+equipo_partido["Equipo"] = equipo_partido["Club"].map(alias)
+equipo_partido = equipo_partido.merge(
+    clubes[["Equipo", "id_club"]],
+    on="Equipo",
+    how="left",
+    validate="many_to_one",
+)
+assert equipo_partido["id_club"].notna().all()
+
+# Calcular el balance de ocasiones por partido y los promedios por equipo
+equipo_partido["Balance_xG"] = equipo_partido["xG"] - equipo_partido["xGA"]
+
+avanzado = equipo_partido.groupby("Equipo", as_index=False).agg(
+    PJ=("xG", "size"),
+    xG=("xG", "sum"),
+    GF=("GF", "sum"),
+    Tiros=("Tiros", "sum"),
+)
+avanzado["xG_tiro"] = avanzado["xG"] / avanzado["Tiros"]
+avanzado["xG_partido"] = avanzado["xG"] / avanzado["PJ"]
+avanzado["GF_partido"] = avanzado["GF"] / avanzado["PJ"]
+avanzado["Balance_gol_xG"] = avanzado["GF_partido"] - avanzado["xG_partido"]
+
+print(f"{len(partidos)} partidos hasta el {partidos['Date'].max():%d/%m/%Y}")
+```
+
+---
+
+## 6. Análisis y Visualizaciones
+
+### Preguntas con visualizaciones
+
+Los gráficos de este apartado muestran lo ocurrido en **LaLiga 2026-27** con los datos extraídos el **26/11/2026**. Al ser una temporada todavía en marcha, estos resultados son una foto del momento y pueden cambiar conforme avancen las jornadas. Además, cuando comparamos jugadores por cada 90 minutos (`GA90`), solo incluimos futbolistas de campo con al menos **270 minutos jugados** (tres partidos completos) para evitar que alguien con pocos minutos altere la comparación.
+
+#### 1. ¿Qué equipos logran equilibrar ataque y defensa frente a los que sufren en ambas áreas?
+```{python}
+import numpy as np               # Cálculo de distancias y comprobación de choques entre etiquetas
+import matplotlib.pyplot as plt  # Personalización de ejes, líneas de corte, recuadros y anotaciones
+import seaborn as sns            # Gráfico de dispersión categórico por perfil táctico
+
+# 1. Calcular las medias de LaLiga y clasificar cada club en su perfil táctico
+media_gf = equipos["GF_partido"].mean()
+media_gc = equipos["GC_partido"].mean()
+
+def clasificar_perfil(fila):
+    if fila["GF_partido"] >= media_gf and fila["GC_partido"] <= media_gc:
+        return "Equipos completos"
+    elif fila["GF_partido"] < media_gf and fila["GC_partido"] <= media_gc:
+        return "Bloques defensivos"
+    elif fila["GF_partido"] >= media_gf and fila["GC_partido"] > media_gc:
+        return "Equipos de ida y vuelta"
+    else:
+        return "Sufren en ambas áreas"
+
+equipos_plot = equipos.copy()
+equipos_plot["Perfil"] = equipos_plot.apply(clasificar_perfil, axis=1)
+
+# 2. Configurar estilo Seaborn y dibujar los puntos coloreados por perfil táctico
+sns.set_style("whitegrid")
+fig, ax = plt.subplots(figsize=(11.5, 8.5), dpi=180)
+
+paleta_perfiles = {
+    "Equipos completos": "#2f855a",
+    "Bloques defensivos": "#2b6cb0",
+    "Equipos de ida y vuelta": "#dd6b20",
+    "Sufren en ambas áreas": "#c53030",
+}
+sns.scatterplot(
+    data=equipos_plot,
+    x="GF_partido",
+    y="GC_partido",
+    hue="Perfil",
+    palette=paleta_perfiles,
+    s=95,
+    edgecolor="white",
+    linewidth=0.8,
+    legend=False,
+    zorder=4,
+    ax=ax,
+)
+# 3. Dibujar las líneas discontinuas de media e invertir el eje Y (arriba = menos goles encajados)
+ax.axvline(media_gf, color="#2f855a", linestyle="--", linewidth=1.4, label=f"Media goles marcados ({media_gf:.2f}/partido)")
+ax.axhline(media_gc, color="#c53030", linestyle="--", linewidth=1.4, label=f"Media goles encajados ({media_gc:.2f}/partido)")
+ax.invert_yaxis()
+
+# Ampliar márgenes para dejar espacio libre a los 4 carteles de las esquinas y a los 20 nombres
+x_min, x_max = equipos_plot["GF_partido"].min(), equipos_plot["GF_partido"].max()
+y_min, y_max = equipos_plot["GC_partido"].min(), equipos_plot["GC_partido"].max()
+ax.set_xlim(x_min - 0.35, x_max + 0.52)
+ax.set_ylim(y_max + 0.32, max(0.45, y_min - 0.28))
+
+# 4. Colocar las 20 etiquetas comprobando el ancho real del texto y la posición de todos los puntos
+puntos_xy = list(zip(equipos_plot["GF_partido"], equipos_plot["GC_partido"]))
+cajas_ocupadas = []
+
+candidatos = [
+    (0.05, 0.00), (-0.05, 0.00),
+    (0.05, -0.045), (0.05, 0.045), (-0.05, -0.045), (-0.05, 0.045),
+    (0.06, -0.09), (0.06, 0.09), (-0.06, -0.09), (-0.06, 0.09),
+    (0.07, -0.135), (0.07, 0.135), (-0.07, -0.135), (-0.07, 0.135),
+    (0.18, -0.06), (0.18, 0.06), (-0.18, -0.06), (-0.18, 0.06),
+]
+
+for _, fila in equipos_plot.sort_values(["GC_partido", "GF_partido"]).iterrows():
+    px, py = fila["GF_partido"], fila["GC_partido"]
+    nombre = fila["Equipo"]
+    ancho_txt = len(nombre) * 0.024
+    alto_txt = 0.052
+
+    elegido = None
+    for dx, dy in candidatos:
+        tx, ty = px + dx, py + dy
+        alineacion = "left" if dx >= 0 else "right"
+        x0 = tx if alineacion == "left" else tx - ancho_txt
+        x1 = tx + ancho_txt if alineacion == "left" else tx
+        y0, y1 = ty - alto_txt / 2, ty + alto_txt / 2
+
+        pisa_punto = any((x0 - 0.03 <= ox <= x1 + 0.03) and (y0 - 0.02 <= oy <= y1 + 0.02) for ox, oy in puntos_xy)
+        pisa_texto = any(not (x1 < bx0 or x0 > bx1 or y1 < by0 or y0 > by1) for bx0, bx1, by0, by1 in cajas_ocupadas)
+
+        if not pisa_punto and not pisa_texto:
+            elegido = (tx, ty, alineacion, x0, x1, y0, y1)
+            break
+
+    if elegido is None:
+        tx, ty, alineacion = px + 0.05, py + 0.16, "left"
+        x0, x1, y0, y1 = tx, tx + ancho_txt, ty - alto_txt / 2, ty + alto_txt / 2
+    else:
+        tx, ty, alineacion, x0, x1, y0, y1 = elegido
+
+    cajas_ocupadas.append((x0, x1, y0, y1))
+    ax.annotate(
+        nombre,
+        xy=(px, py),
+        xytext=(tx, ty),
+        fontsize=8.2,
+        ha=alineacion,
+        va="center",
+        color="#1a202c",
+        arrowprops=dict(arrowstyle="-", color="#94a3b8", lw=0.75, shrinkA=0, shrinkB=4),
+        zorder=5,
+    )
+# 5. Añadir las etiquetas de los 4 cuadrantes en las esquinas
+ax.text(0.985, 0.98, "EQUIPOS COMPLETOS\n(Marcan mucho y encajan poco)", transform=ax.transAxes, ha="right", va="top", fontsize=8.5, fontweight="bold", color="#276749", bbox=dict(boxstyle="round,pad=0.35", facecolor="#f0fff4", edgecolor="#9ae6b4"))
+ax.text(0.015, 0.98, "BLOQUES DEFENSIVOS\n(Encajan poco, les cuesta marcar)", transform=ax.transAxes, ha="left", va="top", fontsize=8.5, fontweight="bold", color="#2b6cb0", bbox=dict(boxstyle="round,pad=0.35", facecolor="#ebf8ff", edgecolor="#90cdf4"))
+ax.text(0.985, 0.02, "EQUIPOS DE IDA Y VUELTA\n(Mucho gol a favor y en contra)", transform=ax.transAxes, ha="right", va="bottom", fontsize=8.5, fontweight="bold", color="#c05621", bbox=dict(boxstyle="round,pad=0.35", facecolor="#fffaf0", edgecolor="#fbd38d"))
+ax.text(0.015, 0.02, "SUFREN EN AMBAS ÁREAS\n(Marcan poco y encajan mucho)", transform=ax.transAxes, ha="left", va="bottom", fontsize=8.5, fontweight="bold", color="#c53030", bbox=dict(boxstyle="round,pad=0.35", facecolor="#fff5f5", edgecolor="#feb2b2"))
+
+# 6. Personalizar títulos, ejes y leyenda superior fuera del recuadro
+ax.set_xlabel("Goles marcados por partido (GF_partido)", fontsize=11)
+ax.set_ylabel("Goles encajados por partido (GC_partido — arriba es mejor defensa)", fontsize=11)
+ax.set_title("Mapa táctico de LaLiga 2026-27: equilibrio entre ataque y defensa", fontsize=12, fontweight="bold", pad=38)
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=True, fontsize=9)
+ax.grid(True, linestyle=":", alpha=0.5)
+plt.tight_layout()
+plt.show()
+```
+* **Interpretación:** Al cruzar los goles marcados y encajados por partido hasta el **26/11/2026** (con el eje vertical invertido para situar arriba a las mejores defensas), los clubes quedan clasificados en cuatro perfiles competitivos. En el cuadrante superior derecho destacan como **equipos completos** el **Real Madrid**, el **Atlético de Madrid** y el **FC Barcelona**, que combinan alta pegada ofensiva con solvencia atrás, mientras que **Celta de Vigo** y **RCD Espanyol Barcelona** lideran el perfil de **bloques defensivos** que encajan poco pero producen menos gol. En el extremo opuesto, equipos como **Málaga CF**, **CA Osasuna** o **Getafe CF** sufren en ambas áreas, y **Racing Santander** destaca como el perfil más abierto, permitiendo al cuerpo técnico adaptar el plan de partido según el equilibrio real de cada rival.
+
+#### 2. ¿Qué jugadores mantienen una alta producción ofensiva jugando muchos minutos (titulares fijos) frente a quienes destacan en tramos más cortos (revulsivos)?
+```{python}
+import plotly.express as px        # Creación del gráfico de dispersión interactivo
+import plotly.graph_objects as go  # Líneas de referencia para la caja de leyenda externa
+
+# 1. Filtrar jugadores de campo (>= 270 min) con al menos 1 gol o asistencia e incorporar su equipo
+equipos_jugador = activos.groupby("id_jugador", as_index=False)["Equipo"].first()
+campo_plot = (
+    campo[campo["GA90"] > 0]
+    .merge(equipos_jugador, on="id_jugador", how="left")
+    .copy()
+)
+# 2. Calcular las medias de referencia sobre los futbolistas con producción ofensiva
+media_min = campo_plot["Min"].mean()
+media_ga90 = campo_plot["GA90"].mean()
+
+# 3. Dejar fijos en pantalla los 15 líderes en GA90 y ocultar el resto hasta pasar el cursor
+top_nombres = set(campo_plot.nlargest(15, "GA90")["Jugador"])
+campo_plot["Etiqueta"] = campo_plot["Jugador"].where(campo_plot["Jugador"].isin(top_nombres), "")
+
+# 4. Construir el gráfico de dispersión interactivo con Plotly Express
+fig = px.scatter(
+    campo_plot,
+    x="Min",
+    y="GA90",
+    text="Etiqueta",
+    hover_name="Jugador",
+    hover_data={
+        "Equipo": True,
+        "Min": True,
+        "Gls": True,
+        "Ast": True,
+        "GA90": ":.2f",
+        "Etiqueta": False,
+    },
+    labels={
+        "Equipo": "Equipo",
+        "Min": "Minutos jugados en LaLiga 2026-27",
+        "GA90": "Goles + Asistencias cada 90 minutos",
+    },
+    template="plotly_white",
+)
+# 5. Ajustar el estilo de los puntos, ocultar el punto azul de la leyenda y posicionar las etiquetas
+fig.update_traces(
+    showlegend=False,
+    textposition="top center",
+    marker=dict(size=9, color="#2b6cb0", opacity=0.65),
+)
+# 6. Añadir las líneas de corte (media de minutos y media de producción ofensiva)
+fig.add_vline(x=media_min, line_dash="dash", line_color="#4a5568", line_width=1.5)
+fig.add_hline(y=media_ga90, line_dash="dash", line_color="#e53e3e", line_width=1.5)
+
+# 7. Registrar ambas líneas en la leyenda para que se expliquen por sí solas
+fig.add_trace(
+    go.Scatter(
+        x=[None],
+        y=[None],
+        mode="lines",
+        line=dict(color="#4a5568", width=1.8, dash="dash"),
+        name=f"Media de minutos ({media_min:.0f} min) — separa revulsivos de titulares",
+    )
+)
+fig.add_trace(
+    go.Scatter(
+        x=[None],
+        y=[None],
+        mode="lines",
+        line=dict(color="#e53e3e", width=1.8, dash="dash"),
+        name=f"Media ofensiva ({media_ga90:.2f} G+A/90) — marca el umbral de impacto",
+    )
+)
+# 8. Etiquetar los 4 perfiles ofensivos en las esquinas sin solapar con ningún punto
+cuadrantes = [
+    dict(x=0.99, y=0.98, xanchor="right", yanchor="top", text="<b>TITULARES DETERMINANTES</b><br>(Muchos minutos y alto impacto)", bgcolor="#f0fff4", bordercolor="#9ae6b4", color="#276749"),
+    dict(x=0.01, y=0.98, xanchor="left", yanchor="top", text="<b>REVULSIVOS DE IMPACTO</b><br>(Menos minutos, alta producción/90)", bgcolor="#ebf8ff", bordercolor="#90cdf4", color="#2b6cb0"),
+    dict(x=0.99, y=0.01, xanchor="right", yanchor="bottom", text="<b>TITULARES DE APORTE MODERADO</b><br>(Muchos minutos, menor frecuencia de G+A)", bgcolor="#f7fafc", bordercolor="#cbd5e0", color="#4a5568"),
+    dict(x=0.01, y=0.01, xanchor="left", yanchor="bottom", text="<b>ROTACIÓN OFENSIVA</b><br>(Menos minutos y aporte puntual)", bgcolor="#fff5f5", bordercolor="#feb2b2", color="#c53030"),
+]
+for q in cuadrantes:
+    fig.add_annotation(
+        xref="paper",
+        yref="paper",
+        x=q["x"],
+        y=q["y"],
+        xanchor=q["xanchor"],
+        yanchor=q["yanchor"],
+        text=q["text"],
+        showarrow=False,
+        font=dict(size=10, color=q["color"]),
+        bgcolor=q["bgcolor"],
+        bordercolor=q["bordercolor"],
+        borderwidth=1,
+        borderpad=4,
+    )
+# 9. Dejar margen inferior y superior en el eje Y para que las 4 etiquetas queden despejadas
+fig.update_yaxes(range=[-0.14, campo_plot["GA90"].max() * 1.18])
+fig.update_layout(
+    title=dict(
+        text="Titulares determinantes vs. Revulsivos de impacto (jugadores con >= 1 G+A y >= 270 min)",
+        y=0.97,
+        yanchor="top",
+    ),
+    showlegend=True,
+    legend=dict(
+        orientation="v",
+        yanchor="bottom",
+        y=1.01,
+        xanchor="left",
+        x=0,
+        bgcolor="rgba(255,255,255,0.95)",
+        bordercolor="#cbd5e0",
+        borderwidth=1,
+    ),
+    margin=dict(t=145),
+)
+fig.show()
+```
+* **Interpretación:** Al filtrar por jugadores de campo con al menos **270 minutos** y participación directa en gol (`Gls + Ast >= 1`) hasta el **26/11/2026**, las líneas medias dividen la plantilla de LaLiga en cuatro perfiles tácticos. En el cuadrante superior derecho destacan los **titulares determinantes** —como **Raphinha**, **Lamine Yamal**, **Fermín López** o **Kylian Mbappé**—, que sostienen un ritmo muy alto de producción ofensiva acumulando una gran carga de minutos. En el superior izquierdo aparecen los **revulsivos de impacto** —como **Mariano Díaz**, **Jonathan David** o **Job Ochieng**—, futbolistas con menos participación total pero con una altísima rentabilidad cada 90 minutos, lo que obliga al cuerpo técnico a vigilarlos especialmente en las segundas partes o rotaciones, teniendo siempre presente que su tasa por 90 minutos responde a una muestra menor de juego.
+
+#### 3. ¿Cómo ha evolucionado el promedio de goles reales frente a los goles esperados (xG) jornada a jornada?
+```{python}
+import numpy as np               # Agrupación correlativa de los partidos en jornadas de 10 encuentros
+import matplotlib.pyplot as plt  # Gráfico de líneas doble 
+
+# 1. Ordenar los partidos por fecha y agrupar cada 10 encuentros como una jornada
+partidos_ord = partidos.sort_values("Date").reset_index(drop=True).copy()
+partidos_ord["Jornada"] = (np.arange(len(partidos_ord)) // 10) + 1
+partidos_ord["Goles_partido"] = partidos_ord["FTHG"] + partidos_ord["FTAG"]
+partidos_ord["xG_partido"] = partidos_ord["HxG"] + partidos_ord["AxG"]
+
+evo_jornada = partidos_ord.groupby("Jornada", as_index=False).agg(
+    Partidos=("Jornada", "size"),
+    Media_Goles=("Goles_partido", "mean"),
+    Media_xG=("xG_partido", "mean"),
+)
+# 2. Crear figura y ejes con mayor resolución (dpi=150) para evitar pixelado
+fig, ax = plt.subplots(figsize=(10.5, 5.5), dpi=150)
+
+ax.plot(
+    evo_jornada["Jornada"],
+    evo_jornada["Media_Goles"],
+    marker="o",
+    markersize=6,
+    linewidth=1.6,
+    color="steelblue",
+    label="Goles reales por partido (promedio de ambos equipos en la jornada)",
+)
+ax.plot(
+    evo_jornada["Jornada"],
+    evo_jornada["Media_xG"],
+    marker="s",
+    markersize=5.5,
+    linestyle="--",
+    linewidth=1.6,
+    color="crimson",
+    label="Goles esperados xG por partido (promedio de ambos equipos en la jornada)",
+)
+# 3. Escribir el valor de cada punto separado arriba (el mayor) y abajo (el menor)
+for _, fila in evo_jornada.iterrows():
+    j = fila["Jornada"]
+    g = fila["Media_Goles"]
+    xg = fila["Media_xG"]
+
+    offset_g = 0.12 if g >= xg else -0.15
+    offset_xg = 0.12 if xg > g else -0.15
+
+    ax.text(j, g + offset_g, f"{g:.2f}", ha="center", va="center", fontsize=8.5, fontweight="bold", color="steelblue")
+    ax.text(j, xg + offset_xg, f"{xg:.2f}", ha="center", va="center", fontsize=8.5, fontweight="bold", color="crimson")
+
+# 4. Personalizar ejes, título, leyenda y rejilla
+ax.set_ylim(evo_jornada[["Media_Goles", "Media_xG"]].min().min() - 0.35, evo_jornada[["Media_Goles", "Media_xG"]].max().max() + 0.35)
+ax.set_xticks(evo_jornada["Jornada"])
+ax.set_xlabel("Jornada disputada", fontsize=11)
+ax.set_ylabel("Promedio de goles / xG por partido (local + visitante)", fontsize=11)
+ax.set_title("Evolución jornada a jornada: goles reales frente a goles esperados en LaLiga", fontsize=12, fontweight="bold")
+ax.legend(loc="lower left", frameon=True)
+ax.grid(True, linestyle=":", alpha=0.5)
+plt.tight_layout()
+plt.show()
+```
+* **Interpretación:** Al analizar la evolución de los encuentros disputados hasta el **26/11/2026** (agrupados en jornadas de 10 partidos y sumando el registro de local y visitante por encuentro), se observa una dinámica de rachas claras entre la generación de peligro (`xG`) y el acierto real en las áreas. Entre las jornadas **3 y 9** los goles reales superaron de forma casi constante a los esperados —con un pico de **3,80 goles por partido** frente a **2,92 xG** en la jornada 3—, reflejando un tramo de alta eficacia de los rematadores. Por el contrario, a partir de la **jornada 10** la tendencia se invierte y los goles esperados quedan por encima de los marcados —destacando la **jornada 12**, donde apenas se anotaron **1,70 goles por partido** pese a generarse **2,81 xG**—, lo que indica al cuerpo técnico que los equipos mantienen su volumen de ocasiones, pero el acierto defensivo y de los porteros está frenando la conversión.
+
+
+
+#### 4. ¿Qué equipos mantienen o aumentan su promedio de goles reales marcados fuera de casa frente a los que caen lejos de su estadio?
+```{python}
+import matplotlib.pyplot as plt  # Gráfico de mancuernas (dumbbell) con control de segmentos y etiquetas
+
+# 1. Calcular el promedio de goles reales marcados (GF) por partido como Local y Visitante
+local_vis = (
+    equipo_partido.groupby(["Equipo", "Condicion"], as_index=False)["GF"]
+    .mean()
+    .pivot(index="Equipo", columns="Condicion", values="GF")
+    .reset_index()
+)
+
+# 2. Calcular la diferencia fuera frente a casa y ordenar de mayor caída a mayor mejora visitante
+local_vis["Dif_Visitante"] = local_vis["Visitante"] - local_vis["Local"]
+local_vis = local_vis.sort_values("Dif_Visitante", ascending=True).reset_index(drop=True)
+
+# 3. Crear figura y ejes con alta resolución (dpi=180)
+fig, ax = plt.subplots(figsize=(10.5, 8.2), dpi=180)
+
+# 4. Dibujar las líneas de unión diferenciando los equipos que marcan más fuera que en casa
+for idx, fila in local_vis.iterrows():
+    loc_val = fila["Local"]
+    vis_val = fila["Visitante"]
+    es_mejor_fuera = vis_val > loc_val
+
+    ax.hlines(
+        y=idx,
+        xmin=min(loc_val, vis_val),
+        xmax=max(loc_val, vis_val),
+        color="#2f855a" if es_mejor_fuera else "#a0aec0",
+        linewidth=2.4 if es_mejor_fuera else 1.8,
+        zorder=2,
+    )
+
+# 5. Dibujar los puntos de Local (azul) y Visitante (naranja)
+ax.scatter(local_vis["Local"], local_vis.index, color="#2b6cb0", s=80, label="En casa (Local)", zorder=3)
+ax.scatter(local_vis["Visitante"], local_vis.index, color="#ed8936", s=80, label="Fuera de casa (Visitante)", zorder=3)
+
+# Elemento auxiliar en la leyenda para explicar el segmento verde
+ax.plot([], [], color="#2f855a", linewidth=2.4, label="Mayor promedio de goles fuera que en casa")
+
+# 6. Colocar los valores exactos en los extremos exteriores sin que se solapen
+for idx, fila in local_vis.iterrows():
+    loc_val = fila["Local"]
+    vis_val = fila["Visitante"]
+
+    if abs(vis_val - loc_val) < 0.06:
+        ax.text(max(loc_val, vis_val) + 0.07, idx, f"{loc_val:.2f}", va="center", ha="left", fontsize=8, color="#4a5568")
+    else:
+        izq_val = min(loc_val, vis_val)
+        der_val = max(loc_val, vis_val)
+        color_izq = "#1a365d" if loc_val <= vis_val else "#9c4221"
+        color_der = "#9c4221" if vis_val >= loc_val else "#1a365d"
+
+        ax.text(izq_val - 0.06, idx, f"{izq_val:.2f}", va="center", ha="right", fontsize=8, color=color_izq)
+        ax.text(der_val + 0.06, idx, f"{der_val:.2f}", va="center", ha="left", fontsize=8, color=color_der)
+
+# 7. Configurar ejes, márgenes dinámicos y leyenda sin cuadrícula de fondo
+x_min = max(-0.25, local_vis[["Local", "Visitante"]].min().min() - 0.35)
+x_max = local_vis[["Local", "Visitante"]].max().max() + 0.45
+
+ax.set_yticks(local_vis.index)
+ax.set_yticklabels(local_vis["Equipo"], fontsize=9.5)
+ax.set_xlim(x_min, x_max)
+ax.set_xlabel("Goles reales marcados por partido (GF medio)", fontsize=11)
+ax.set_ylabel("Equipo", fontsize=11)
+ax.set_title("Efecto estadio: promedio de goles reales en casa frente a fuera de casa", fontsize=12, fontweight="bold", pad=34)
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3, frameon=True, fontsize=8.5)
+ax.grid(False)
+plt.tight_layout()
+plt.show()
+```
+* **Interpretación:** Al comparar el promedio de goles reales anotados por partido (`GF`) como local frente a visitante en el corte hasta el **26/11/2026**, se observa que la mayoría de los clubes reducen su producción goleadora lejos de su estadio (parte inferior del gráfico), mientras que los equipos situados en la zona superior (con segmento verde) logran sostener o incluso mejorar su eficacia anotadora a domicilio. No obstante, al tratarse de un tramo inicial de **13 jornadas**, el cuerpo técnico debe interpretar estas diferencias junto al calendario disputado hasta la fecha, ya que el promedio de cada equipo está condicionado por la exigencia de los rivales a los que se ha enfrentado en cada escenario y por posibles desequilibrios en el número de partidos jugados como local o visitante.
+
+
+### Preguntas directas
+Respondemos mediante consultas directas sobre nuestras tablas consolidadas a cuatro cuestiones tácticas que complementan lo observado en las visualizaciones:
+
+1. **¿Qué equipo ha utilizado una rotación más amplia (mayor número de futbolistas distintos con minutos) y cuál mantiene el bloque más corto?**
+2. **¿Cuál es el club que presenta la plantilla más joven entre sus jugadores activos?**
+3. **¿Qué equipo concede menos goles esperados por partido (`xGA_partido`), mostrando mayor solidez defensiva?**
+4. **¿Qué equipo genera las ocasiones más claras por cada remate realizado (`xG_tiro`)?**
+
+```{python}
+# 1. Amplitud de rotación: recuento de jugadores con minutos por equipo
+rotacion = (
+    activos.groupby("Equipo")
+    .agg(Jugadores_usados=("id_jugador", "count"))
+    .reset_index()
+)
+mas_rotacion = rotacion[rotacion["Jugadores_usados"] == rotacion["Jugadores_usados"].max()]
+menos_rotacion = rotacion[rotacion["Jugadores_usados"] == rotacion["Jugadores_usados"].min()]
+
+# 2. Club con la menor edad media entre sus futbolistas activos
+edad_club = (
+    activos.groupby("Equipo")
+    .agg(Edad_media=("Edad", "mean"))
+    .reset_index()
+)
+mas_joven = edad_club[edad_club["Edad_media"] == edad_club["Edad_media"].min()]
+
+# 3. Solidez defensiva: equipo que concede menos goles esperados (xGA) por partido
+defensa_xg = (
+    equipo_partido.groupby("Equipo")
+    .agg(xGA_partido=("xGA", "mean"))
+    .reset_index()
+)
+mejor_def_xg = defensa_xg[defensa_xg["xGA_partido"] == defensa_xg["xGA_partido"].min()]
+
+# 4. Calidad media por disparo: equipo con mayor xG por tiro realizado
+calidad_tiro = avanzado[avanzado["xG_tiro"] == avanzado["xG_tiro"].max()]
+
+print("1. Equipo(s) con mayor y menor rotación de plantilla:")
+display(pd.concat([mas_rotacion, menos_rotacion]))
+
+print("2. Club con la plantilla más joven entre sus jugadores activos:")
+display(mas_joven.round(2))
+
+print("3. Equipo que concede menos goles esperados por partido (xGA_partido):")
+display(mejor_def_xg.round(2))
+
+print("4. Equipo con mayor calidad media por remate (xG_tiro):")
+display(calidad_tiro[["Equipo", "Tiros", "xG", "xG_tiro"]].round(3))
+```
+
+---
+
+## 7. Conclusiones
+
+### Hallazgos principales
+- **La diferencia competitiva en LaLiga se explica por el equilibrio en ambas áreas, no solo por el volumen ofensivo:** El análisis conjunto de goles reales y goles esperados demuestra que los equipos que lideran la categoría no son únicamente los que más atacan, sino aquellos capaces de sostener una alta eficacia rematadora mientras minimizan el peligro concedido (`xGA`), separándose con claridad de los bloques puramente reactivos o de los equipos vulnerables atrás.
+- **El impacto individual depende del rol en la rotación, no solo de los minutos acumulados:** Al normalizar la producción por 90 minutos (`GA90`) sobre futbolistas con continuidad mínima, queda demostrado que el rendimiento ofensivo se reparte entre dos perfiles igual de valiosos para la gestión de plantilla: titulares que sostienen el peso creativo durante todo el encuentro y revulsivos capaces de alterar el marcador en tramos cortos desde el banquillo.
+- **La conversión goleadora del campeonato responde a dinámicas de racha y ajustes tácticos:** El contraste jornada a jornada confirma que el volumen de ocasiones generadas (`xG`) se mantiene relativamente estable, pero los goles reales oscilan en bloques temporales según el acierto de los rematadores y la adaptación defensiva de los equipos a medida que avanza la competición.
+- **El factor campo y la gestión de recursos marcan perfiles de rival muy distintos:** Jugar fuera de casa penaliza la pegada real de la mayoría de clubes, pero existen excepciones tácticas capaces de mantener o elevar su producción a domicilio. Cruzar este comportamiento con la amplitud de rotación y la juventud de cada plantilla permite anticipar qué rivales sostienen un bloque fijo y cuáles recurren a mayor desgaste y variantes.
+
+### Ideas clave del análisis
+- **Combinar volumen, tasa y contexto:** Evaluar métricas relativas (`GA90`, `GF_partido`, `xG_tiro`) junto con su base de muestra (`Min`, `PJ`, `Tiros`) y el filtro de `270` minutos evita que intervenciones muy breves o perfiles sin incidencia ofensiva distorsionen la comparación entre futbolistas.
+- **Contrastar el marcador real con los goles esperados:** Leer los goles anotados y encajados junto al peligro esperado (`xG` y `xGA`) permite distinguir si un rival atraviesa una racha puntual de acierto o si realmente domina las áreas.
+- **Prudencia ante un corte de 13 jornadas:** Tanto las diferencias entre local y visitante como los rankings de rotación y eficacia están condicionados por el tramo inicial de la temporada, por lo que conviene interpretarlos teniendo en cuenta la exigencia del calendario disputado hasta la fecha.
+
+### Posibles ampliaciones del estudio
+- **Seguimiento al cierre de las 38 jornadas:** Volver a ejecutar este flujo ETL al término de LaLiga 2026-27 para comprobar si los bloques más fiables, los revulsivos con mayor `GA90` y los equipos fuertes a domicilio mantienen sus registros con el calendario equilibrado.
+- **Métricas individuales de tiro y contexto táctico:** Incorporar registros de disparos, `xG` por jugador y minutos por demarcación específica para analizar no solo la participación final en el gol, sino quién genera el peligro previo y cómo varía el rendimiento según el sistema de juego rival.
+
+---
+
+## 8. Guardado de Datos
+
+### Exportación de resultados
+Guardamos la tabla completa unida (`consolidado.csv` y `consolidado.parquet`), los resúmenes por jugador y por equipo (`resumen_jugadores.csv`, `resumen_equipos.csv`, `xg_equipos.csv`) y el reparto por edades (`distribucion_edades.csv`) en la carpeta `resultados/`, y documentamos la estructura final del conjunto consolidado:
+
+```{python}
+# Crear la carpeta resultados
+salida = Path("resultados")
+salida.mkdir(exist_ok=True)
+
+# Guardar el dataset consolidado en Parquet (conserva tipos de datos) y en CSV
+df_final.to_parquet(salida / "consolidado.parquet", index=False)
+
+for nombre, df in [
+    ("consolidado", df_final),
+    ("resumen_jugadores", resumen),
+    ("resumen_equipos", equipos),
+    ("xg_equipos", avanzado),
+    ("distribucion_edades", edades.reset_index()),
+]:
+    df.to_csv(salida / f"{nombre}.csv", index=False)
+
+print("Archivos guardados correctamente en 'resultados/'.")
+print("\nEstructura final del dataset consolidado:")
+df_final.info()
+```
+
+---
+
+# Anexo: Código completo
+
+Para reproducir todo el análisis con los mismos datos del corte (**26/11/2026**), basta con seguir dos pasos desde la carpeta raíz del proyecto:
+
+1. Ejecutar `python extraer.py` para descargar las fuentes en `data/` (`clubes.xlsx`, `jugadores.csv`, `clasificacion.parquet`, `consulta.txt` y `partidos.csv`).
+2. Ejecutar `quarto render Analisis_LaLiga.qmd` para limpiar y cruzar las tablas, generar los gráficos y exportar los resúmenes a `resultados/`.
+
+**Repositorio de GitHub:** [https://github.com/Ronaldcorrea03/practica-grupal-etl-laliga](https://github.com/Ronaldcorrea03/practica-grupal-etl-laliga)
+
+## A.1. Script íntegro de extracción (`extraer.py`)
+
+A continuación se incluye el archivo `extraer.py` completo tal como está en la carpeta del proyecto (con `#| eval: false` para no repetir descargas web al compilar el informe):
+
+```{python}
+#| eval: false
+#| code-fold: false
+from pathlib import Path
+import re
+import time
+import pandas as pd
+import requests
+from bs4 import BeautifulSoup
+
+DATA = Path(__file__).resolve().parent / "data"
+BASE = "https://www.transfermarkt.com"
+LIGA = BASE + "/laliga/startseite/wettbewerb/ES1/saison_id/2026"
+TABLA = LIGA.replace("startseite", "tabelle")
+
+def filas(url):
+    respuesta = requests.get(url, timeout=35)
+    respuesta.raise_for_status()
+    pagina = BeautifulSoup(respuesta.content, "html.parser")
+    tabla = pagina.select_one("table.items")
+    if tabla is None:
+        raise ValueError(f"No aparece la tabla esperada en {url}")
+    return [fila.find_all("td", recursive=False) for fila in tabla.select("tbody > tr") if fila.parent.parent == tabla]
+
+def extraer():
+    clubes, jugadores, clasificacion = [], [], []
+    for c in filas(LIGA):
+        enlace = c[0].a
+        slug, club = re.search(r"/([^/]+)/startseite/verein/(\d+)", enlace["href"]).groups()
+        url = f"{BASE}/{slug}/leistungsdaten/verein/{club}/plus/1?reldata=ES1%262026"
+        clubes.append(dict(id_club=club, Equipo=enlace["title"], fuente=url))
+        for j in filas(url):
+            ficha = j[1].select_one('a[href*="/profil/spieler/"]')
+            if ficha is None:
+                continue
+            valor = lambda i: j[i].get_text(strip=True)
+            jugadores.append(dict(id_club=club,id_jugador=ficha["href"].split("/")[-1],Jugador=ficha["title"],Pos=j[1].select("tr")[-1].get_text(strip=True),Edad=valor(2),PJ=valor(5),Gls=valor(6),Ast=valor(7),Min=valor(14)))
+        time.sleep(1)
+    for c in filas(TABLA):
+        club = re.search(r"/verein/(\d+)",c[1].a["href"])[1]
+        gf,gc = c[7].get_text(strip=True).split(":")
+        clasificacion.append(dict(id_club=club,MP=c[3].get_text(strip=True),GF=gf,GC=gc))
+    assert len(clubes)==len(clasificacion)==20 and len({j["id_club"] for j in jugadores})==20
+    DATA.mkdir(exist_ok=True)
+    pd.DataFrame(clubes).to_excel(DATA / "clubes.xlsx", index=False)
+    pd.DataFrame(jugadores).to_csv(DATA / "jugadores.csv", index=False)
+    pd.DataFrame(clasificacion).to_parquet(DATA / "clasificacion.parquet", index=False)
+    pd.Series([pd.Timestamp.now(tz="Europe/Madrid").isoformat()]).to_csv(DATA/"consulta.txt",index=False,header=False)
+
+if __name__ == "__main__":
+    extraer()
+    url = "https://www.football-data.co.uk/mmz4281/2627/SP1.csv"
+    columnas = ["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "HxG", "AxG", "HS", "AS"]
+    pd.read_csv(url, usecols=columnas).to_csv(DATA / "partidos.csv", index=False)
+```
+
+## A.2. Funciones personalizadas y flujo ETL completo del proyecto
+
+Este bloque reúne de seguido las dos funciones propias (`limpiar_recuento` y `por_90`) y el pipeline completo de las secciones 3 a 8 (lectura desde `data/`, limpieza, cruces, métricas por jugador y por equipo con `xG`, consultas directas y exportación a `resultados/`):
+
+```{python}
+#| eval: false
+#| code-fold: false
+from pathlib import Path
+import pandas as pd
+
+# --- Funciones personalizadas ---
+def limpiar_recuento(serie):
+    texto = serie.astype("string").str.strip().replace("-", "0")
+    texto = texto.str.replace("'", "", regex=False).str.replace(".", "", regex=False)
+    return pd.to_numeric(texto, errors="raise")
+
+def por_90(acciones, minutos):
+    return 90 * acciones / minutos.where(minutos > 0)
+
+# --- 1. Carga de datos locales (corte 26/11/2026) ---
+data = Path("data")
+clubes = pd.read_excel(data / "clubes.xlsx")
+jugadores = pd.read_csv(data / "jugadores.csv")
+tabla = pd.read_parquet(data / "clasificacion.parquet")
+partidos = pd.read_csv(data / "partidos.csv")
+
+# --- 2. Pre-procesamiento y limpieza ---
+jugadores = jugadores.drop_duplicates().copy()
+jugadores["PJ"] = jugadores["PJ"].replace(
+    ["Not used during this season", "Not in squad during this season"],
+    "0",
+)
+for col in ["Min", "Gls", "Ast", "PJ"]:
+    jugadores[col] = limpiar_recuento(jugadores[col])
+jugadores["Edad"] = pd.to_numeric(jugadores["Edad"].replace("-", pd.NA), errors="raise")
+
+partidos["Date"] = pd.to_datetime(partidos["Date"], format="%d/%m/%Y")
+fecha = pd.to_datetime("26/11/2026", format="%d/%m/%Y")
+
+for col in ["Jugador", "Pos"]:
+    jugadores[col] = jugadores[col].str.strip()
+
+tabla["GF_partido"] = tabla["GF"] / tabla["MP"]
+tabla["GC_partido"] = tabla["GC"] / tabla["MP"]
+tabla["Balance_partido"] = tabla["GF_partido"] - tabla["GC_partido"]
+
+# --- 3. Joins y validaciones ---
+equipos = tabla.merge(clubes, on="id_club", how="left", validate="one_to_one")
+df_final = jugadores.merge(
+    equipos[["id_club", "Equipo"]],
+    on="id_club",
+    how="left",
+    validate="many_to_one",
+)
+assert len(equipos) == 20 and equipos["Equipo"].notna().all()
+assert len(df_final) == len(jugadores) and df_final["Equipo"].notna().all()
+assert equipos["GF"].sum() == equipos["GC"].sum()
+df_final["Fecha_consulta"] = fecha.strftime("%Y-%m-%d")
+
+# --- 4. Agrupaciones y métricas por jugador (>= 270 min en jugadores de campo) ---
+activos = df_final.loc[df_final["PJ"] > 0].copy()
+resumen = activos.groupby("id_jugador", as_index=False).agg(
+    Jugador=("Jugador", "first"),
+    Edad=("Edad", "first"),
+    Pos=("Pos", "first"),
+    Min=("Min", "sum"),
+    Gls=("Gls", "sum"),
+    Ast=("Ast", "sum"),
+)
+resumen["GA"] = resumen["Gls"] + resumen["Ast"]
+resumen["GA90"] = por_90(resumen["GA"], resumen["Min"])
+campo = resumen.loc[(resumen["Pos"] != "Goalkeeper") & (resumen["Min"] >= 270)].copy()
+edades = resumen.groupby("Edad").size().rename("Jugadores")
+
+# --- 5. Métricas avanzadas (xG y tiros desde Football-Data) ---
+alias = {
+    "Alaves": "Deportivo Alavés",
+    "Ath Bilbao": "Athletic Bilbao",
+    "Ath Madrid": "Atlético de Madrid",
+    "Barcelona": "FC Barcelona",
+    "Betis": "Real Betis Balompié",
+    "Celta": "Celta de Vigo",
+    "Elche": "Elche CF",
+    "Espanol": "RCD Espanyol Barcelona",
+    "Getafe": "Getafe CF",
+    "La Coruna": "Deportivo A Coruña",
+    "Levante": "Levante UD",
+    "Malaga": "Málaga CF",
+    "Osasuna": "CA Osasuna",
+    "Real Madrid": "Real Madrid",
+    "Santander": "Racing Santander",
+    "Sevilla": "Sevilla FC",
+    "Sociedad": "Real Sociedad",
+    "Valencia": "Valencia CF",
+    "Vallecano": "Rayo Vallecano",
+    "Villarreal": "Villarreal CF",
+}
+local = partidos[["HomeTeam", "HxG", "AxG", "FTHG", "HS"]].copy()
+visitante = partidos[["AwayTeam", "AxG", "HxG", "FTAG", "AS"]].copy()
+local.columns = visitante.columns = ["Club", "xG", "xGA", "GF", "Tiros"]
+equipo_partido = pd.concat(
+    [local.assign(Condicion="Local"), visitante.assign(Condicion="Visitante")],
+    ignore_index=True,
+)
+equipo_partido["Equipo"] = equipo_partido["Club"].map(alias)
+equipo_partido = equipo_partido.merge(
+    clubes[["Equipo", "id_club"]],
+    on="Equipo",
+    how="left",
+    validate="many_to_one",
+)
+assert equipo_partido["id_club"].notna().all()
+equipo_partido["Balance_xG"] = equipo_partido["xG"] - equipo_partido["xGA"]
+
+avanzado = equipo_partido.groupby("Equipo", as_index=False).agg(
+    PJ=("xG", "size"),
+    xG=("xG", "sum"),
+    GF=("GF", "sum"),
+    Tiros=("Tiros", "sum"),
+)
+avanzado["xG_tiro"] = avanzado["xG"] / avanzado["Tiros"]
+avanzado["xG_partido"] = avanzado["xG"] / avanzado["PJ"]
+avanzado["GF_partido"] = avanzado["GF"] / avanzado["PJ"]
+avanzado["Balance_gol_xG"] = avanzado["GF_partido"] - avanzado["xG_partido"]
+
+# --- 6. Consultas directas ---
+rotacion = activos.groupby("Equipo").agg(Jugadores_usados=("id_jugador", "count")).reset_index()
+mas_rotacion = rotacion[rotacion["Jugadores_usados"] == rotacion["Jugadores_usados"].max()]
+menos_rotacion = rotacion[rotacion["Jugadores_usados"] == rotacion["Jugadores_usados"].min()]
+edad_club = activos.groupby("Equipo").agg(Edad_media=("Edad", "mean")).reset_index()
+mas_joven = edad_club[edad_club["Edad_media"] == edad_club["Edad_media"].min()]
+defensa_xg = equipo_partido.groupby("Equipo").agg(xGA_partido=("xGA", "mean")).reset_index()
+mejor_def_xg = defensa_xg[defensa_xg["xGA_partido"] == defensa_xg["xGA_partido"].min()]
+calidad_tiro = avanzado[avanzado["xG_tiro"] == avanzado["xG_tiro"].max()]
+
+# --- 7. Exportación a resultados/ ---
+salida = Path("resultados")
+salida.mkdir(exist_ok=True)
+df_final.to_parquet(salida / "consolidado.parquet", index=False)
+for nombre, df in [
+    ("consolidado", df_final),
+    ("resumen_jugadores", resumen),
+    ("resumen_equipos", equipos),
+    ("xg_equipos", avanzado),
+    ("distribucion_edades", edades.reset_index()),
+]:
+    df.to_csv(salida / f"{nombre}.csv", index=False)
+```
+

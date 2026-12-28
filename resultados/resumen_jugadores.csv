@@ -1,0 +1,495 @@
+id_jugador,Jugador,Edad,Pos,Min,Gls,Ast,GA,GA90
+44058,Wojciech Szczęsny,36,Goalkeeper,45,0,0,0,0.0
+46413,Ante Budimir,35,Centre-Forward,1016,9,0,9,0.797244094488189
+57071,Péter Gulácsi,36,Goalkeeper,810,0,0,0,0.0
+58864,Pierre-Emerick Aubameyang,37,Centre-Forward,716,5,2,7,0.8798882681564246
+61812,Yuri Berchiche,36,Left-Back,903,1,0,1,0.09966777408637874
+66106,Sergio Canales,35,Attacking Midfield,1033,2,1,3,0.26137463697967084
+72047,Iago Aspas,39,Centre-Forward,381,1,1,2,0.47244094488188976
+74229,Koke,34,Central Midfield,646,0,0,0,0.0
+74294,Nemanja Gudelj,35,Defensive Midfield,824,0,0,0,0.0
+76467,Kiko Femenía,35,Right-Back,377,0,0,0,0.0
+80293,Aïssa Mandi,35,Centre-Back,1053,0,0,0,0.0
+85288,Isco,34,Attacking Midfield,794,2,2,4,0.4534005037783375
+85295,Iván Balliu,34,Right-Back,343,0,0,0,0.0
+86202,Antonio Rüdiger,33,Centre-Back,306,1,0,1,0.29411764705882354
+94308,Marko Dmitrović,34,Goalkeeper,630,0,0,0,0.0
+99922,Marc Bartra,35,Centre-Back,715,3,0,3,0.3776223776223776
+102423,Leandro Cabrera,35,Centre-Back,900,1,0,1,0.1
+108390,Thibaut Courtois,34,Goalkeeper,1080,0,0,0,0.0
+112515,Marcos Alonso,35,Centre-Back,784,0,0,0,0.0
+118997,Aitor Fernández,35,Goalkeeper,540,0,0,0,0.0
+121483,Jan Oblak,33,Goalkeeper,1261,0,0,0,0.0
+124419,Odysseas Vlachodimos,32,Goalkeeper,1170,0,0,0,0.0
+126751,Iñigo Ruiz de Galarreta,33,Central Midfield,548,0,1,1,0.16423357664233576
+127108,Florian Lejeune,35,Centre-Back,1170,0,0,0,0.0
+128969,Mathew Ryan,34,Goalkeeper,1260,0,0,0,0.0
+129478,Alfonso Herrero,32,Goalkeeper,1260,0,0,0,0.0
+129674,Jeremy Toljan,32,Right-Back,634,0,1,1,0.14195583596214512
+138927,Daniel Carvajal,34,Right-Back,350,0,0,0,0.0
+144128,Matías Dituro,39,Goalkeeper,1257,0,0,0,0.0
+165007,Denis Suárez,32,Attacking Midfield,567,1,0,1,0.15873015873015872
+165467,Stole Dimitrievski,32,Goalkeeper,1170,0,0,0,0.0
+175446,Jonny Otto,32,Right-Back,847,0,0,0,0.0
+175449,Moi Gómez,32,Attacking Midfield,716,0,2,2,0.25139664804469275
+176553,Aymeric Laporte,32,Centre-Back,1000,0,0,0,0.0
+177467,Gerard Moreno,34,Centre-Forward,433,2,0,2,0.41570438799076215
+182712,João Cancelo,32,Right-Back,508,1,2,3,0.531496062992126
+184767,Ximo Navarro,36,Right-Back,698,0,0,0,0.0
+191217,Héctor Bellerín,31,Right-Back,1000,0,1,1,0.09
+192009,Unai López,31,Central Midfield,1054,1,3,4,0.3415559772296015
+193082,Alejandro Grimaldo,31,Left-Back,1121,6,2,8,0.6422836752899197
+196948,Andreas Christensen,30,Centre-Back,432,0,1,1,0.20833333333333334
+203043,Pedro Bigas,36,Centre-Back,211,0,0,0,0.0
+204103,Adama Traoré,30,Right Winger,313,0,0,0,0.0
+205562,Thomas Lemar,31,Attacking Midfield,457,1,1,2,0.3938730853391685
+205927,Dominik Livakovic,31,Goalkeeper,90,0,0,0,0.0
+212862,Álex Remiro,31,Goalkeeper,1080,0,0,0,0.0
+213260,Rubén García,33,Right Winger,773,0,1,1,0.11642949547218628
+213670,Lucas Torró,32,Defensive Midfield,525,0,0,0,0.0
+217144,Aleix Febas,30,Central Midfield,489,0,0,0,0.0
+221150,Dakonam Djené,34,Centre-Back,984,0,0,0,0.0
+221322,José Gayà,31,Left-Back,794,0,0,0,0.0
+225020,Mariano Díaz,33,Centre-Forward,489,4,4,8,1.4723926380368098
+225122,Gonçalo Guedes,29,Left Winger,644,3,1,4,0.5590062111801242
+225593,Pere Milla,34,Left Winger,212,0,0,0,0.0
+226012,David Soria,33,Goalkeeper,1170,0,0,0,0.0
+238407,Alexander Sørloth,30,Centre-Forward,108,0,1,1,0.8333333333333334
+241641,Bernardo Silva,32,Attacking Midfield,601,0,1,1,0.1497504159733777
+246291,Diego Llorente,33,Centre-Back,377,1,0,1,0.23872679045092837
+246968,Ayoze Pérez,33,Centre-Forward,663,1,3,4,0.5429864253393665
+248738,Sergio Herrera,33,Goalkeeper,630,0,0,0,0.0
+249513,Diego Rico,33,Left-Back,191,0,0,0,0.0
+250845,José María Giménez,31,Centre-Back,859,0,0,0,0.0
+251046,Einar Galilea,32,Centre-Back,721,0,0,0,0.0
+251106,Enes Ünal,29,Centre-Forward,899,2,1,3,0.3003337041156841
+251876,Pablo Maffeo,29,Right-Back,797,0,0,0,0.0
+251878,Aarón Martín,29,Left-Back,246,0,0,0,0.0
+251897,Asier Villalibre,29,Centre-Forward,268,0,1,1,0.3358208955223881
+255488,Yeray Álvarez,31,Centre-Back,497,0,1,1,0.18108651911468812
+255508,Iñaki Williams,32,Centre-Forward,945,3,3,6,0.5714285714285714
+256339,Emil Audero,29,Goalkeeper,810,0,0,0,0.0
+257062,Álvaro García,34,Left Winger,830,3,2,5,0.5421686746987951
+258987,Carl Starfelt,31,Centre-Back,218,1,0,1,0.41284403669724773
+261503,Álvaro Fidalgo,29,Central Midfield,66,0,0,0,0.0
+262396,Unai Simón,29,Goalkeeper,1170,0,0,0,0.0
+262939,Johan Mojica,34,Left-Back,901,0,0,0,0.0
+275218,Augusto Batalla,30,Goalkeeper,150,0,0,0,0.0
+277179,Angeliño,29,Left-Back,69,0,0,0,0.0
+277533,Josan,36,Right Winger,36,0,1,1,2.5
+278359,Borja Iglesias,33,Centre-Forward,78,0,0,0,0.0
+278837,Luis Rioja,33,Right Winger,455,1,0,1,0.1978021978021978
+282411,Marcos Llorente,31,Right-Back,1042,0,1,1,0.08637236084452975
+284854,Carles Aleñá,28,Central Midfield,222,0,1,1,0.40540540540540543
+284857,Marc Cucurella,28,Left-Back,868,0,0,0,0.0
+289257,Jon Guridi,31,Central Midfield,414,1,0,1,0.21739130434782608
+289592,Orel Mangala,28,Defensive Midfield,772,1,0,1,0.11658031088082901
+293385,Dani Olmo,28,Attacking Midfield,370,1,3,4,0.972972972972973
+293388,Oriol Rey,28,Defensive Midfield,821,0,1,1,0.10962241169305725
+296783,Ezequiel Ponce,29,Centre-Forward,123,0,0,0,0.0
+298197,Antonio Sivera,30,Goalkeeper,1170,0,1,1,0.07692307692307693
+298575,Kike Barja,29,Right Winger,324,1,0,1,0.2777777777777778
+298976,Borja Mayoral,29,Centre-Forward,50,0,0,0,0.0
+302371,Toni Martínez,29,Centre-Forward,694,0,1,1,0.12968299711815562
+303657,Ionuț Radu,29,Goalkeeper,1170,0,0,0,0.0
+314353,Trent Alexander-Arnold,28,Right-Back,413,0,1,1,0.2179176755447942
+314678,Brahim Díaz,27,Right Winger,148,0,0,0,0.0
+319745,Dani Ceballos,30,Central Midfield,258,0,1,1,0.3488372093023256
+321528,Denzel Dumfries,30,Right-Back,447,0,0,0,0.0
+326330,Frenkie de Jong,29,Central Midfield,233,0,0,0,0.0
+328480,Pepelu,28,Defensive Midfield,1108,1,0,1,0.0812274368231047
+334222,Lucas Boyé,30,Centre-Forward,977,6,1,7,0.6448311156601843
+335216,Iñigo Vicente,28,Left Winger,1146,0,4,4,0.31413612565445026
+336869,Marc Roca,30,Defensive Midfield,956,0,1,1,0.09414225941422594
+337715,Umar Sadiq,29,Centre-Forward,329,2,0,2,0.547112462006079
+338285,Unai Núñez,29,Centre-Back,455,0,0,0,0.0
+338425,Álex Berenguer,31,Left Winger,892,5,4,9,0.9080717488789237
+339816,Tete Morente,29,Left Winger,552,0,3,3,0.4891304347826087
+340205,Gorka Guruzeta,30,Centre-Forward,183,0,0,0,0.0
+341263,Adrián Dela,27,Centre-Back,945,2,0,2,0.19047619047619047
+341264,Fran García,27,Left-Back,976,0,1,1,0.09221311475409837
+341278,Iván Martín,27,Central Midfield,969,1,0,1,0.09287925696594428
+342048,Grady Diangana,28,Right Winger,83,0,0,0,0.0
+342229,Kylian Mbappé,27,Centre-Forward,1165,13,3,16,1.2360515021459229
+342385,Guido Rodríguez,32,Defensive Midfield,819,0,0,0,0.0
+343052,Nicolas Pépé,31,Right Winger,523,2,1,3,0.5162523900573613
+345886,Rubén Vargas,28,Left Winger,241,0,0,0,0.0
+346289,Mouctar Diakhaby,29,Centre-Back,351,0,0,0,0.0
+348795,Giovani Lo Celso,30,Attacking Midfield,92,0,1,1,0.9782608695652174
+351478,Mikel Oyarzabal,29,Centre-Forward,873,3,2,5,0.5154639175257731
+351809,Robin Le Normand,30,Centre-Back,475,1,0,1,0.18947368421052632
+353399,Romain Del Castillo,30,Right Winger,35,0,0,0,0.0
+355628,Igor Zubeldia,29,Centre-Back,623,0,0,0,0.0
+355861,Arnaut Danjuma,29,Left Winger,929,0,1,1,0.0968783638320775
+355915,Cristian Romero,28,Centre-Back,435,1,0,1,0.20689655172413793
+357119,Ibrahima Konaté,27,Centre-Back,1080,0,0,0,0.0
+357565,Rodri,30,Defensive Midfield,697,1,1,2,0.2582496413199426
+357628,Alfon González,27,Left Winger,65,0,0,0,0.0
+357884,Fernando Calero,31,Centre-Back,333,0,0,0,0.0
+357885,Pablo Fornals,30,Central Midfield,957,1,1,2,0.18808777429467086
+362086,Isi Palazón,31,Attacking Midfield,353,0,1,1,0.254957507082153
+363057,Pedro Díaz,28,Central Midfield,638,0,0,0,0.0
+363205,Gabriel Jesus,29,Centre-Forward,227,3,1,4,1.5859030837004404
+366930,Sergio Gómez,26,Left-Back,972,0,1,1,0.09259259259259259
+369081,Federico Valverde,28,Central Midfield,924,1,2,3,0.2922077922077922
+371856,Vanja Drkusic,27,Centre-Back,362,0,0,0,0.0
+371998,Vinicius Junior,26,Left Winger,618,1,3,4,0.5825242718446602
+372246,Carlos Soler,29,Central Midfield,871,1,3,4,0.4133180252583238
+374139,Junior Firpo,30,Left-Back,194,0,0,0,0.0
+375382,André Almeida,26,Attacking Midfield,294,0,1,1,0.30612244897959184
+376589,Eneko Jauregi,30,Centre-Forward,59,0,0,0,0.0
+378139,Aitor Ruibal,30,Right Winger,125,0,0,0,0.0
+378293,Yangel Herrera,28,Central Midfield,512,1,1,2,0.3515625
+380598,Santi Comesaña,30,Central Midfield,680,0,0,0,0.0
+385105,Gabriel Suazo,29,Left-Back,1167,0,0,0,0.0
+390688,Juan Iglesias,28,Right-Back,1152,1,0,1,0.078125
+394236,Filip Ugrinic,27,Central Midfield,644,0,0,0,0.0
+396161,Manu Hernando,28,Centre-Back,397,0,0,0,0.0
+396334,Joaquín Muñoz,27,Left Winger,617,0,0,0,0.0
+397676,Dani Cárdenas,29,Goalkeeper,210,0,0,0,0.0
+398056,Álex Pastor,27,Centre-Back,135,0,0,0,0.0
+398163,Gonzalo Villar,28,Central Midfield,1011,0,1,1,0.08902077151335312
+400104,Miguel Loureiro,30,Right-Back,560,0,0,0,0.0
+401530,Éder Militão,28,Centre-Back,5,0,0,0,0.0
+404418,Dávid Hancko,28,Centre-Back,1115,0,2,2,0.16143497757847533
+404839,Andriy Lunin,27,Goalkeeper,90,0,0,0,0.0
+405398,Takefusa Kubo,25,Right Winger,393,1,1,2,0.4580152671755725
+405564,Giorgi Kochorashvili,27,Central Midfield,307,0,1,1,0.2931596091205212
+406040,Ademola Lookman,29,Left Winger,609,1,0,1,0.1477832512315271
+408471,Javi Puado,28,Left Winger,40,0,0,0,0.0
+410427,Aliou Dieng,29,Defensive Midfield,239,0,0,0,0.0
+411295,Raphinha,29,Centre-Forward,903,15,3,18,1.7940199335548173
+411975,Jules Koundé,28,Right-Back,357,1,1,2,0.5042016806722689
+412045,Pol Lozano,27,Central Midfield,513,0,0,0,0.0
+413112,Aurélien Tchouaméni,26,Defensive Midfield,628,0,1,1,0.14331210191082802
+413262,Dani Raba,31,Second Striker,257,1,1,2,0.7003891050583657
+417913,Álvaro Valles,29,Goalkeeper,1260,0,0,0,0.0
+419067,Giorgi Tsitaishvili,26,Right Winger,492,0,0,0,0.0
+420196,Justin de Haas,26,Centre-Back,503,0,1,1,0.17892644135188868
+431190,Carlos Protesoni,28,Defensive Midfield,240,0,0,0,0.0
+441170,Valentin Rosier,30,Right-Back,451,0,1,1,0.19955654101995565
+448628,Javi Galán,32,Left-Back,574,0,0,0,0.0
+449796,Alejandro Catena,32,Centre-Back,1080,1,1,2,0.16666666666666666
+452483,David Affengruber,25,Centre-Back,270,0,0,0,0.0
+455181,Jorge de Frutos,29,Right Winger,843,3,2,5,0.5338078291814946
+458777,Giacomo Quagliata,26,Left-Back,1054,0,0,0,0.0
+459463,Cucho Hernández,27,Centre-Forward,652,2,2,4,0.5521472392638037
+461496,Morten Hjulmand,27,Defensive Midfield,676,0,0,0,0.0
+461617,Rodrigo Riquelme,26,Left Winger,490,3,1,4,0.7346938775510204
+461631,Juan Carlos Arana,26,Centre-Forward,62,0,0,0,0.0
+461843,Juan Berrocal,27,Centre-Back,105,0,0,0,0.0
+465967,Ander Guevara,29,Central Midfield,288,0,0,0,0.0
+466794,Eric García,25,Centre-Back,703,1,1,2,0.25604551920341395
+466807,Adrià Altimira,25,Right-Back,571,0,0,0,0.0
+468066,Jens Cajuste,27,Defensive Midfield,89,1,0,1,1.0112359550561798
+479648,Félix Correia,25,Left Winger,670,2,2,4,0.5373134328358209
+480763,Juan Foyth,28,Centre-Back,481,0,0,0,0.0
+484988,Logan Costa,25,Centre-Back,263,0,0,0,0.0
+485963,Pape Gueye,27,Central Midfield,899,3,0,3,0.3003337041156841
+488626,Jesús Areso,27,Right-Back,371,0,0,0,0.0
+495621,Antonio Blanco,26,Defensive Midfield,934,0,1,1,0.09635974304068523
+495625,Víctor Chust,26,Centre-Back,1257,0,1,1,0.07159904534606205
+496094,Karim Adeyemi,24,Right Winger,490,2,3,5,0.9183673469387755
+497663,Mujaid Sadick,26,Centre-Back,585,0,0,0,0.0
+500067,Chidera Ejuke,28,Left Winger,478,1,0,1,0.18828451882845187
+501418,Adrià Pedrosa,28,Left-Back,808,1,1,2,0.22277227722772278
+502682,Giorgi Guliashvili,25,Left Winger,90,0,0,0,0.0
+502722,Luka Sučić,24,Attacking Midfield,958,4,0,4,0.3757828810020877
+503733,Anthony Gordon,25,Left Winger,705,2,5,7,0.8936170212765957
+505674,Sergio Camello,25,Centre-Forward,909,7,2,9,0.8910891089108911
+506248,Edu Expósito,30,Central Midfield,971,1,0,1,0.09268795056642637
+514285,Quilindschy Hartman,25,Left-Back,494,0,0,0,0.0
+517753,Óscar Valentín,32,Central Midfield,471,0,0,0,0.0
+517842,Aihen Muñoz,29,Left-Back,198,0,0,0,0.0
+519651,Zakaria Eddahchouri,26,Centre-Forward,69,1,0,1,1.3043478260869565
+520840,José Copete,27,Centre-Back,73,1,0,1,1.2328767123287672
+522730,Íñigo Sainz-Maza,28,Central Midfield,122,0,0,0,0.0
+524000,Dani Vivian,27,Centre-Back,270,0,0,0,0.0
+525578,Pathé Ciss,32,Central Midfield,1080,0,0,0,0.0
+527966,Andrei Rațiu,28,Right-Back,900,1,1,2,0.2
+531277,Andrés Martín,27,Right Winger,380,1,0,1,0.23684210526315788
+531404,Marc Aguado,26,Defensive Midfield,375,1,0,1,0.24
+532389,Sebastián Cáceres,27,Centre-Back,408,0,0,0,0.0
+533568,Nahuel Tenaglia,30,Right-Back,1125,1,0,1,0.08
+533738,Jonathan David,26,Centre-Forward,366,3,2,5,1.2295081967213115
+541555,Enzo Boyomo,25,Centre-Back,651,0,0,0,0.0
+545647,Sergio Carreira,26,Right-Back,796,0,0,0,0.0
+548111,Álex Baena,25,Left Winger,889,6,4,10,1.0123734533183353
+548188,Germán Valera,24,Left Winger,1156,2,2,4,0.31141868512110726
+549027,Martim Neto,23,Central Midfield,399,1,0,1,0.22556390977443608
+552425,Jon Moncayola,28,Central Midfield,972,0,0,0,0.0
+552655,Troy Parrott,24,Centre-Forward,442,1,1,2,0.4072398190045249
+555143,Arsen Zakharyan,23,Attacking Midfield,84,1,0,1,1.0714285714285714
+555500,Jorge Herrando,25,Centre-Back,187,0,0,0,0.0
+557057,Roger Brugué,30,Left Winger,1026,5,1,6,0.5263157894736842
+557149,Kang-in Lee,25,Attacking Midfield,873,3,1,4,0.41237113402061853
+559979,Abdel Abqar,27,Centre-Back,202,0,0,0,0.0
+560417,Alemão,28,Centre-Forward,208,0,0,0,0.0
+560483,Randy Nteka,28,Attacking Midfield,242,0,0,0,0.0
+561613,Joan García,25,Goalkeeper,1035,0,0,0,0.0
+562742,Leo Román,26,Goalkeeper,1170,0,0,0,0.0
+563137,Robert Navarro,24,Right Winger,685,2,0,2,0.26277372262773724
+565822,Harvey Elliott,23,Attacking Midfield,152,0,0,0,0.0
+567222,Ramón Enríquez,25,Central Midfield,432,0,1,1,0.20833333333333334
+568148,Mario Soriano,24,Attacking Midfield,1000,2,2,4,0.36
+568835,Pablo Martínez,28,Central Midfield,608,1,2,3,0.4440789473684211
+569384,Lucien Agoumé,24,Defensive Midfield,1146,0,0,0,0.0
+569598,Youssouf Fofana,27,Central Midfield,798,1,3,4,0.45112781954887216
+571020,Oihan Sancet,26,Attacking Midfield,688,2,0,2,0.2616279069767442
+573775,Hugo Duro,27,Centre-Forward,422,0,1,1,0.2132701421800948
+576024,Julián Álvarez,26,Centre-Forward,587,2,4,6,0.919931856899489
+580560,Jon Pacheco,25,Centre-Back,20,0,0,0,0.0
+581326,Ville Koski,24,Centre-Back,1089,1,0,1,0.08264462809917356
+581678,Jude Bellingham,23,Attacking Midfield,1048,5,4,9,0.7729007633587787
+585700,Juan Cruz,26,Left Winger,263,0,1,1,0.34220532319391633
+590687,Diego Villares,30,Central Midfield,364,1,0,1,0.24725274725274726
+590690,Víctor García,29,Right Winger,471,0,0,0,0.0
+591916,Aitor Paredes,26,Centre-Back,578,2,0,2,0.31141868512110726
+593837,Couhaib Driouech,24,Left Winger,266,0,0,0,0.0
+596899,Riki Rodríguez,29,Central Midfield,418,0,1,1,0.215311004784689
+599231,Ferran Jutglà,27,Right Winger,688,2,1,3,0.39244186046511625
+602105,Antony,26,Right Winger,842,1,0,1,0.10688836104513064
+610461,Luismi Cruz,25,Right Winger,730,1,2,3,0.3698630136986301
+616369,Ander Barrenetxea,24,Left Winger,626,2,2,4,0.5750798722044729
+617074,Ilaix Moriba,23,Central Midfield,987,1,0,1,0.0911854103343465
+618809,Manu Sánchez,26,Left-Back,937,0,0,0,0.0
+618813,Carlos Martín,24,Right Winger,57,0,0,0,0.0
+622988,Fran Pérez,24,Right Winger,152,0,0,0,0.0
+623024,Jesús Vázquez,23,Left-Back,362,0,0,0,0.0
+623524,Carlos Dotor,25,Central Midfield,898,2,0,2,0.20044543429844097
+624942,Raúl Moro,23,Left Winger,373,0,0,0,0.0
+625014,Julen Agirrezabala,25,Goalkeeper,1260,0,0,0,0.0
+625047,Beñat Prados,25,Central Midfield,110,0,0,0,0.0
+625651,Urko González de Zárate,25,Defensive Midfield,480,0,0,0,0.0
+625654,Julen Lobete,26,Left Winger,5,0,0,0,0.0
+625657,Unai Marrero,25,Goalkeeper,90,0,0,0,0.0
+625660,Jon Ander Olasagasti,26,Central Midfield,1156,1,2,3,0.23356401384083045
+626953,Álvaro Núñez,26,Right-Back,354,0,0,0,0.0
+627294,Fer Niño,26,Centre-Forward,961,6,0,6,0.5619146722164412
+628487,Ángel Fortuño,25,Goalkeeper,540,0,0,0,0.0
+628498,Jofre Carreras,25,Right Winger,18,0,0,0,0.0
+628621,Jonathan Dubasin,26,Right Winger,499,0,0,0,0.0
+628886,Iván Romero,25,Centre-Forward,981,4,0,4,0.3669724770642202
+629511,Pablo Ramón,25,Centre-Back,937,0,1,1,0.096051227321238
+631002,Raúl García,26,Centre-Forward,490,1,1,2,0.3673469387755102
+632930,Francho Serrano,25,Central Midfield,652,0,1,1,0.13803680981595093
+633111,Álex Calatrava,26,Attacking Midfield,570,1,0,1,0.15789473684210525
+633306,Iván Azón,23,Centre-Forward,492,1,1,2,0.36585365853658536
+634131,Aimar Oroz,25,Attacking Midfield,216,0,0,0,0.0
+634427,Miguel Rodríguez,23,Right Winger,11,0,0,0,0.0
+634431,Beñat Turrientes,24,Central Midfield,420,1,0,1,0.21428571428571427
+635930,Diego Murillo,25,Centre-Back,180,0,0,0,0.0
+635939,David Larrubia,24,Right Winger,1121,0,1,1,0.08028545941123996
+636116,Álvaro Mantilla,26,Right-Back,812,0,1,1,0.11083743842364532
+636385,Yeremay Hernández,23,Left Winger,622,1,1,2,0.28938906752411575
+636688,Alejandro Balde,23,Left-Back,100,0,0,0,0.0
+636695,Marc Casadó,23,Defensive Midfield,228,0,0,0,0.0
+636703,Fermín López,23,Attacking Midfield,844,8,5,13,1.386255924170616
+638793,Tajon Buchanan,27,Right Winger,711,2,1,3,0.379746835443038
+639733,Peque Fernández,24,Second Striker,224,1,0,1,0.4017857142857143
+640109,Martín Satriano,25,Centre-Forward,976,3,2,5,0.4610655737704918
+640428,Eduardo Camavinga,24,Central Midfield,373,0,1,1,0.24128686327077747
+646740,Gavi,22,Central Midfield,163,0,0,0,0.0
+647435,Tyrhys Dolan,24,Right Winger,640,1,1,2,0.28125
+652331,Javi Rueda,24,Right-Back,727,0,0,0,0.0
+655012,Lucas Stassin,21,Centre-Forward,541,1,1,2,0.33271719038817005
+655456,Saba Sazonov,24,Centre-Back,156,0,0,0,0.0
+658115,Abel Bretones,26,Left-Back,979,0,0,0,0.0
+660438,Orri Óskarsson,22,Centre-Forward,673,4,0,4,0.5349182763744428
+661145,Jon Aramburu,24,Right-Back,797,0,0,0,0.0
+667996,Haitam Abaida,24,Right Winger,41,0,0,0,0.0
+668179,Carlos Álvarez,23,Attacking Midfield,45,0,0,0,0.0
+668183,Nico Serrano,23,Right Winger,4,0,0,0,0.0
+668276,Hugo Novoa,23,Right-Back,101,1,0,1,0.8910891089108911
+671649,Álvaro Djaló,27,Left Winger,9,0,0,0,0.0
+678406,Sergi Cardona,27,Left-Back,536,0,1,1,0.16791044776119404
+683840,Pedri,24,Central Midfield,935,1,3,4,0.3850267379679144
+687609,Isaac Romero,26,Centre-Forward,426,3,2,5,1.056338028169014
+689505,Johnny Cardoso,25,Central Midfield,400,1,1,2,0.45
+692070,Clemens Riedel,23,Centre-Back,633,0,0,0,0.0
+692208,Pelayo Fernández,23,Centre-Back,67,0,0,0,0.0
+705395,Gerard Martín,24,Centre-Back,849,1,0,1,0.10600706713780919
+705813,Rubén Sánchez,25,Right-Back,298,0,0,0,0.0
+707222,Enzo Bardeli,25,Central Midfield,489,1,1,2,0.36809815950920244
+707274,César Tárrega,24,Centre-Back,780,0,0,0,0.0
+707279,Hugo González,23,Right Winger,350,1,2,3,0.7714285714285715
+707450,Lorenzo Amatucci,22,Defensive Midfield,866,0,1,1,0.10392609699769054
+709187,Nico Williams,24,Left Winger,796,3,3,6,0.678391959798995
+709214,Beñat Gerenabarrena,23,Central Midfield,738,0,0,0,0.0
+709372,Carlos Romero,25,Left-Back,607,1,0,1,0.14827018121911037
+709969,Ilias Akhomach,22,Right Winger,388,0,2,2,0.4639175257731959
+710671,Adama Boiro,24,Left-Back,20,0,0,0,0.0
+710677,Iker Muñoz,24,Defensive Midfield,674,0,0,0,0.0
+711374,Jon Gorrotxategi,24,Defensive Midfield,490,0,1,1,0.1836734693877551
+711625,José Ángel Carmona,24,Right-Back,85,0,0,0,0.0
+712107,Luiz Júnior,25,Goalkeeper,360,0,0,0,0.0
+713644,Bryan Zaragoza,25,Left Winger,457,1,1,2,0.3938730853391685
+718034,Abde Rebbach,28,Left Winger,948,0,0,0,0.0
+719999,Andrés Castrín,23,Centre-Back,946,0,0,0,0.0
+720518,Roberto Fernández,24,Centre-Forward,1137,7,0,7,0.554089709762533
+721660,Mikel Rodriguez,24,Central Midfield,149,1,0,1,0.6040268456375839
+724520,Abde Ezzalzouli,24,Left Winger,843,3,0,3,0.3202846975088968
+729814,Georges Mikautadze,26,Centre-Forward,750,3,1,4,0.48
+733576,Alberto Moleiro,23,Left Winger,799,2,5,7,0.7884856070087609
+735568,Natan,25,Centre-Back,1080,1,0,1,0.08333333333333333
+738477,Teun Gijselhart,21,Central Midfield,26,0,0,0,0.0
+741142,Zaid Romero,26,Centre-Back,644,0,0,0,0.0
+741256,David Mella,21,Right Winger,376,0,0,0,0.0
+741289,Youssef Enríquez,21,Left-Back,380,0,0,0,0.0
+742201,Giuliano Simeone,23,Right Winger,1037,4,3,7,0.6075216972034716
+743379,Lucas Noubi,21,Centre-Back,540,0,0,0,0.0
+764859,Williot Swedberg,22,Left Winger,516,0,1,1,0.1744186046511628
+765467,Jozhua Vertrouwd,22,Centre-Back,191,0,0,0,0.0
+766583,Kike Salas,24,Centre-Back,988,2,0,2,0.18218623481781376
+766723,Manu Bueno,22,Central Midfield,143,1,0,1,0.6293706293706294
+768380,Arouna Sangante,24,Centre-Back,356,0,0,0,0.0
+775605,Pablo Barrios,23,Central Midfield,765,0,1,1,0.11764705882352941
+776703,Carlos Puga,26,Right-Back,715,0,0,0,0.0
+780817,Chupe,22,Centre-Forward,935,1,0,1,0.0962566844919786
+783373,Robbie Ure,22,Centre-Forward,603,1,3,4,0.5970149253731343
+783396,Ramón Terrats,26,Central Midfield,899,1,0,1,0.10011123470522804
+785353,Pablo Ibáñez,28,Central Midfield,1051,1,0,1,0.08563273073263558
+802046,Arnau Ortiz,25,Left Winger,149,0,0,0,0.0
+805714,Renato Veiga,23,Centre-Back,1080,0,1,1,0.08333333333333333
+811778,Álvaro Carreras,23,Left-Back,303,1,1,2,0.594059405940594
+819590,José Salinas,26,Left-Back,580,0,0,0,0.0
+822331,Omar El Hilali,23,Right-Back,1065,0,1,1,0.08450704225352113
+825199,Facundo González,23,Centre-Back,247,0,0,0,0.0
+826224,Arnau Martínez,23,Right-Back,473,0,0,0,0.0
+834463,Iker Córdoba,21,Centre-Back,102,0,0,0,0.0
+834487,Hugo Rincón,23,Right-Back,706,1,0,1,0.1274787535410765
+834491,Alejandro Rego,23,Central Midfield,81,0,0,0,0.0
+834764,Javi Guerra,23,Central Midfield,1063,0,3,3,0.2539981185324553
+842420,Nathan Saliba,22,Central Midfield,360,0,0,0,0.0
+844637,Marc Pubill,23,Centre-Back,855,1,0,1,0.10526315789473684
+846254,Petar Ratkov,23,Centre-Forward,286,0,1,1,0.3146853146853147
+856274,Jonathan Asp Jensen,20,Attacking Midfield,282,0,0,0,0.0
+860992,Nicolás Valentini,25,Centre-Back,541,0,0,0,0.0
+861410,Arda Güler,21,Attacking Midfield,835,3,5,8,0.8622754491017964
+876298,Matteo Prati,22,Defensive Midfield,834,0,0,0,0.0
+890290,Dean Huijsen,21,Centre-Back,952,0,0,0,0.0
+892221,Hugo Sotelo,22,Central Midfield,144,0,0,0,0.0
+892929,Hugo Álvarez,23,Left Winger,662,0,2,2,0.2719033232628399
+892932,Miguel Román,23,Central Midfield,579,1,2,3,0.46632124352331605
+897521,Ángel Recio,23,Centre-Back,1080,0,0,0,0.0
+898350,Facundo Bernal,23,Defensive Midfield,468,0,0,0,0.0
+898352,Sebastián Boselli,22,Centre-Back,335,0,0,0,0.0
+905997,Pablo Durán,25,Centre-Forward,587,3,0,3,0.4599659284497445
+907559,Nelson Deossa,26,Central Midfield,477,0,1,1,0.18867924528301888
+907813,Pablo Marín,23,Attacking Midfield,66,0,0,0,0.0
+909758,Federico Redondo,23,Defensive Midfield,829,1,0,1,0.10856453558504221
+910905,Mamadou Sarr,21,Centre-Back,598,0,0,0,0.0
+912392,Lucas Cepeda,24,Left Winger,678,0,2,2,0.26548672566371684
+919515,Jeanuël Belocian,21,Centre-Back,845,1,0,1,0.10650887573964497
+919538,Roy Revivo,23,Left-Back,869,1,3,4,0.4142692750287687
+926766,Johaneko Louis-Jean,22,Left-Back,284,0,0,0,0.0
+926849,Adrián Niño,22,Centre-Forward,640,7,1,8,1.125
+933795,Maguette Gueye,23,Defensive Midfield,154,1,0,1,0.5844155844155844
+933908,Ángel Ortiz,22,Right-Back,233,0,0,0,0.0
+935232,Aitor Mañas,23,Centre-Forward,156,1,0,1,0.5769230769230769
+936981,Gustavo Puerta,23,Central Midfield,268,0,0,0,0.0
+937955,Héctor Fort,20,Right-Back,232,0,1,1,0.3879310344827586
+937958,Lamine Yamal,19,Right Winger,1085,10,9,19,1.576036866359447
+938146,Adam Aznou,20,Left-Back,295,0,0,0,0.0
+938154,Brian Fariñas,20,Central Midfield,135,0,0,0,0.0
+938729,Mikel Jauregizar,23,Central Midfield,302,0,0,0,0.0
+939374,Yoel Lago,22,Centre-Back,1035,0,0,0,0.0
+941155,Xanet Oláiz,21,Centre-Back,20,0,0,0,0.0
+945500,Rayane Belaid,21,Attacking Midfield,23,0,0,0,0.0
+945709,Dani Requena,22,Central Midfield,733,2,1,3,0.3683492496589359
+945753,Julio Díaz,21,Left-Back,104,0,0,0,0.0
+945763,Dani Martínez,22,Left-Back,135,0,0,0,0.0
+946279,Javi Hernández,22,Attacking Midfield,907,0,7,7,0.6945975744211687
+948169,Ryunosuke Sato,20,Left Winger,297,0,0,0,0.0
+948273,Mario Martín,22,Defensive Midfield,622,0,0,0,0.0
+953901,Santiago Mouriño,24,Right-Back,585,0,0,0,0.0
+960562,Dani Lorenzo,23,Attacking Midfield,864,0,0,0,0.0
+960571,Jones El-Abdellaoui,20,Right Winger,153,0,0,0,0.0
+961087,Pablo García,20,Right Winger,445,4,0,4,0.8089887640449438
+961297,Rodrigo Mendoza,21,Central Midfield,185,0,0,0,0.0
+961948,Marcos Fernández,23,Centre-Forward,244,1,1,2,0.7377049180327869
+962110,Pau Cubarsí,19,Centre-Back,782,0,2,2,0.23017902813299232
+962125,Buba Sangaré,19,Right-Back,958,2,0,2,0.18789144050104384
+964190,Luken Beitia,22,Centre-Back,270,0,0,0,0.0
+971570,Endrick,20,Centre-Forward,104,0,0,0,0.0
+972465,Tani Oluwaseyi,26,Centre-Forward,296,1,0,1,0.30405405405405406
+983989,Facundo Buonanotte,21,Attacking Midfield,353,1,1,2,0.509915014164306
+985383,Valentín Gómez,23,Centre-Back,438,1,0,1,0.2054794520547945
+985806,Alex Freeman,22,Right-Back,710,1,0,1,0.1267605633802817
+991773,Abiel Osorio,24,Centre-Forward,390,1,0,1,0.23076923076923078
+1000135,Joselu Pérez,22,Centre-Forward,6,0,0,0,0.0
+1009766,David Otorbi,19,Right Winger,345,1,0,1,0.2608695652173913
+1018912,Xavi Espart,19,Right-Back,650,1,2,3,0.4153846153846154
+1018920,Marc Bernal,19,Defensive Midfield,520,0,2,2,0.34615384615384615
+1018938,Jon Martín,20,Centre-Back,906,1,1,2,0.1986754966887417
+1032280,Oso,23,Left-Back,156,1,1,2,1.1538461538461537
+1038512,Asier Osambela,22,Central Midfield,437,1,0,1,0.20594965675057209
+1038950,Karl Etta Eyong,23,Centre-Forward,253,1,1,2,0.7114624505928854
+1054934,Maroan Sannadi,25,Centre-Forward,255,0,1,1,0.35294117647058826
+1056966,Peio Canales,21,Attacking Midfield,708,0,0,0,0.0
+1056973,Txus Vizcay,21,Centre-Forward,10,0,0,0,0.0
+1057394,Rafa Rodríguez,23,Attacking Midfield,353,0,0,0,0.0
+1060456,Matia Barzic,22,Centre-Back,22,0,0,0,0.0
+1061336,Pau Navarro,21,Centre-Back,522,0,0,0,0.0
+1063329,Andrés García,23,Right-Back,883,0,2,2,0.20385050962627407
+1063338,Carlos Espí,21,Centre-Forward,43,3,0,3,6.27906976744186
+1063340,Kareem Tunde,21,Right Winger,14,0,0,0,0.0
+1064105,Miguel Sierra,22,Right Winger,565,2,1,3,0.4778761061946903
+1064139,Kevin Sánchez,21,Centre-Forward,15,0,0,0,0.0
+1064538,Ali Houary,21,Second Striker,246,0,0,0,0.0
+1064717,Rafita Garrido,22,Right-Back,946,0,2,2,0.19027484143763213
+1065440,Mauro Echegoyen,21,Central Midfield,27,0,0,0,0.0
+1065442,Iñigo Arguibide,21,Right-Back,666,0,0,0,0.0
+1065454,Unai Santos,21,Centre-Back,208,0,0,0,0.0
+1076815,Javi Rodríguez,23,Centre-Back,636,1,1,2,0.2830188679245283
+1077670,Axel Tape,19,Centre-Back,28,0,0,0,0.0
+1078436,Izan Merino,20,Central Midfield,548,0,0,0,0.0
+1082581,Pedro Felipe,22,Centre-Back,386,0,0,0,0.0
+1086636,Gabriel Moscardo,21,Defensive Midfield,229,0,0,0,0.0
+1105810,Job Ochieng,23,Right Winger,313,1,3,4,1.1501597444089458
+1106911,Diego Díaz,21,Attacking Midfield,13,0,0,0,0.0
+1124136,Ángel Pérez,24,Right Winger,845,1,4,5,0.5325443786982249
+1127730,Thiago Fernández,22,Left Winger,886,0,1,1,0.10158013544018059
+1149188,Rockson Yeboah,22,Centre-Back,210,0,0,0,0.0
+1153105,Yassir Zabiri,21,Centre-Forward,980,12,1,13,1.1938775510204083
+1167696,Ifeanyi Ndukwe,18,Centre-Back,541,1,0,1,0.16635859519408502
+1177033,Bright Ede,19,Centre-Back,461,0,0,0,0.0
+1178721,Rafel Bauzà,21,Central Midfield,233,0,1,1,0.38626609442060084
+1179482,Iker Luque,21,Right Winger,507,1,1,2,0.35502958579881655
+1182738,Abdoulaye Faye,22,Centre-Back,45,0,0,0,0.0
+1201530,Álex Marchal,19,Left Winger,112,0,0,0,0.0
+1204959,Roger Hinojo,21,Left-Back,760,0,0,0,0.0
+1226602,Umaru Konaré,22,Centre-Forward,21,0,0,0,0.0
+1232057,Paco Cortés,19,Left Winger,80,0,0,0,0.0
+1236856,Nico Guillén,18,Central Midfield,90,0,0,0,0.0
+1250522,Javi Morcillo,20,Central Midfield,922,0,0,0,0.0
+1254646,Aimar Blázquez,20,Centre-Forward,39,0,0,0,0.0
+1255616,Alberto Risco,21,Attacking Midfield,59,0,0,0,0.0
+1258838,José Ángel López,20,Right-Back,119,0,0,0,0.0
+1259085,Hamza Abdelkarim,18,Centre-Forward,12,0,0,0,0.0
+1262787,Hugo Burcio,20,Central Midfield,201,0,0,0,0.0
+1262996,Jorge Salinas,19,Left-Back,1077,0,2,2,0.1671309192200557
+1268764,Davinchi,19,Left-Back,186,0,0,0,0.0
+1293040,Andrés Antañón,19,Central Midfield,147,0,0,0,0.0
+1299392,Bil Nsongo,22,Centre-Forward,869,2,1,3,0.31070195627157654
+1299566,Yanis Musuayi,19,Centre-Forward,125,0,0,0,0.0
+1305564,Jean Ives Valou,20,Centre-Back,287,0,0,0,0.0
+1335870,José Antonio Morante,19,Right Winger,40,1,0,1,2.25
+1343439,Óscar López,20,Central Midfield,10,0,0,0,0.0
+1348356,Jan Peries,19,Second Striker,13,0,0,0,0.0
+1354880,Nízar El Jmili,21,Left Winger,10,0,0,0,0.0
+1368893,Gnangoro Bouare,22,Central Midfield,336,0,1,1,0.26785714285714285
+1371830,Nacho Pérez,18,Right-Back,785,1,0,1,0.11464968152866242
+1375227,Thiago Pitarch,19,Central Midfield,1,0,0,0,0.0
+1390649,Yan Diomande,20,Right Winger,787,3,2,5,0.5717916137229987
+1393961,Sergio Martínez,19,Central Midfield,114,1,0,1,0.7894736842105263
+1447654,Andrés Vallecillo,20,Central Midfield,1,0,0,0,0.0
+1453066,Carlos Macià,18,Central Midfield,393,0,1,1,0.22900763358778625
+1455732,Alejandro Santiago,19,Right Winger,249,0,0,0,0.0
+1456298,Juani Fernández,19,Right Winger,11,0,0,0,0.0
+1460533,Christian Imga,17,Left Winger,22,0,0,0,0.0
+1460961,Jorge Domínguez,16,Centre-Back,45,0,0,0,0.0
+1466272,Álvaro Padilla,20,Left-Back,9,0,0,0,0.0
+1476132,Marc Santos,16,Left-Back,172,0,0,0,0.0
+1494543,Hugo Pérez,19,Right-Back,29,0,0,0,0.0
+1515724,Aarón Mayol,18,Central Midfield,355,1,0,1,0.2535211267605634

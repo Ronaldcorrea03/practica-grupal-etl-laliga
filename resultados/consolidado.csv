@@ -1,0 +1,637 @@
+id_club,id_jugador,Jugador,Pos,Edad,PJ,Gls,Ast,Min,Equipo,Fecha_consulta
+418,108390,Thibaut Courtois,Goalkeeper,34,12,0,0,1080,Real Madrid,2026-11-26
+418,404839,Andriy Lunin,Goalkeeper,27,1,0,0,90,Real Madrid,2026-11-26
+418,1328089,Javi Navarro,Goalkeeper,19,0,0,0,0,Real Madrid,2026-11-26
+418,973314,Sergio Mestre,Goalkeeper,21,0,0,0,0,Real Madrid,2026-11-26
+418,1138733,Ilya Voloshyn,Goalkeeper,19,0,0,0,0,Real Madrid,2026-11-26
+418,890290,Dean Huijsen,Centre-Back,21,11,0,0,952,Real Madrid,2026-11-26
+418,314353,Trent Alexander-Arnold,Right-Back,28,8,0,1,413,Real Madrid,2026-11-26
+418,284857,Marc Cucurella,Left-Back,28,13,0,0,868,Real Madrid,2026-11-26
+418,811778,Álvaro Carreras,Left-Back,23,6,1,1,303,Real Madrid,2026-11-26
+418,357119,Ibrahima Konaté,Centre-Back,27,12,0,0,1080,Real Madrid,2026-11-26
+418,321528,Denzel Dumfries,Right-Back,30,8,0,0,447,Real Madrid,2026-11-26
+418,935245,Raúl Asencio,Centre-Back,23,0,0,0,0,Real Madrid,2026-11-26
+418,401530,Éder Militão,Centre-Back,28,1,0,0,5,Real Madrid,2026-11-26
+418,86202,Antonio Rüdiger,Centre-Back,33,4,1,0,306,Real Madrid,2026-11-26
+418,291417,Ferland Mendy,Left-Back,31,0,0,0,0,Real Madrid,2026-11-26
+418,1176520,Mario Rivas,Centre-Back,19,0,0,0,0,Real Madrid,2026-11-26
+418,581678,Jude Bellingham,Attacking Midfield,23,13,5,4,1048,Real Madrid,2026-11-26
+418,861410,Arda Güler,Attacking Midfield,21,13,3,5,835,Real Madrid,2026-11-26
+418,369081,Federico Valverde,Central Midfield,28,12,1,2,924,Real Madrid,2026-11-26
+418,413112,Aurélien Tchouaméni,Defensive Midfield,26,8,0,1,628,Real Madrid,2026-11-26
+418,640428,Eduardo Camavinga,Central Midfield,24,12,0,1,373,Real Madrid,2026-11-26
+418,241641,Bernardo Silva,Attacking Midfield,32,11,0,1,601,Real Madrid,2026-11-26
+418,1375227,Thiago Pitarch,Central Midfield,19,1,0,0,1,Real Madrid,2026-11-26
+418,1186235,Jorge Cestero,Central Midfield,20,0,0,0,0,Real Madrid,2026-11-26
+418,1393961,Sergio Martínez,Central Midfield,19,0,0,0,0,Real Madrid,2026-11-26
+418,342229,Kylian Mbappé,Centre-Forward,27,13,13,3,1165,Real Madrid,2026-11-26
+418,371998,Vinicius Junior,Left Winger,26,9,1,3,618,Real Madrid,2026-11-26
+418,1390649,Yan Diomande,Right Winger,20,13,3,2,787,Real Madrid,2026-11-26
+418,412363,Rodrygo,Right Winger,25,0,0,0,0,Real Madrid,2026-11-26
+418,971570,Endrick,Centre-Forward,20,5,0,0,104,Real Madrid,2026-11-26
+418,1063338,Carlos Espí,Centre-Forward,21,8,3,0,43,Real Madrid,2026-11-26
+418,314678,Brahim Díaz,Right Winger,27,6,0,0,148,Real Madrid,2026-11-26
+418,1262288,Alexis Ciria,Left Winger,18,0,0,0,0,Real Madrid,2026-11-26
+131,561613,Joan García,Goalkeeper,25,12,0,0,1035,FC Barcelona,2026-11-26
+131,205927,Dominik Livakovic,Goalkeeper,31,1,0,0,90,FC Barcelona,2026-11-26
+131,44058,Wojciech Szczęsny,Goalkeeper,36,1,0,0,45,FC Barcelona,2026-11-26
+131,1066202,Eder Aller,Goalkeeper,19,0,0,0,0,FC Barcelona,2026-11-26
+131,1066204,Iker Rodríguez,Goalkeeper,18,0,0,0,0,FC Barcelona,2026-11-26
+131,962110,Pau Cubarsí,Centre-Back,19,9,0,2,782,FC Barcelona,2026-11-26
+131,411975,Jules Koundé,Right-Back,28,7,1,1,357,FC Barcelona,2026-11-26
+131,466794,Eric García,Centre-Back,25,10,1,1,703,FC Barcelona,2026-11-26
+131,636688,Alejandro Balde,Left-Back,23,3,0,0,100,FC Barcelona,2026-11-26
+131,705395,Gerard Martín,Centre-Back,24,12,1,0,849,FC Barcelona,2026-11-26
+131,1018912,Xavi Espart,Right-Back,19,8,1,2,650,FC Barcelona,2026-11-26
+131,196948,Andreas Christensen,Centre-Back,30,7,0,1,432,FC Barcelona,2026-11-26
+131,182712,João Cancelo,Right-Back,32,10,1,2,508,FC Barcelona,2026-11-26
+131,924610,Álvaro Cortés,Centre-Back,21,0,0,0,0,FC Barcelona,2026-11-26
+131,1154932,Àlex Campos,Centre-Back,18,0,0,0,0,FC Barcelona,2026-11-26
+131,1018919,Guillem Víctor,Right-Back,19,0,0,0,0,FC Barcelona,2026-11-26
+131,1242149,Jordi Pesquer,Left-Back,17,0,0,0,0,FC Barcelona,2026-11-26
+131,683840,Pedri,Central Midfield,24,13,1,3,935,FC Barcelona,2026-11-26
+131,636703,Fermín López,Attacking Midfield,23,12,8,5,844,FC Barcelona,2026-11-26
+131,357565,Rodri,Defensive Midfield,30,10,1,1,697,FC Barcelona,2026-11-26
+131,293385,Dani Olmo,Attacking Midfield,28,10,1,3,370,FC Barcelona,2026-11-26
+131,1018920,Marc Bernal,Defensive Midfield,19,11,0,2,520,FC Barcelona,2026-11-26
+131,646740,Gavi,Central Midfield,22,6,0,0,163,FC Barcelona,2026-11-26
+131,326330,Frenkie de Jong,Central Midfield,29,4,0,0,233,FC Barcelona,2026-11-26
+131,1242159,Ebrima Tunkara,Attacking Midfield,16,0,0,0,0,FC Barcelona,2026-11-26
+131,938154,Brian Fariñas,Central Midfield,20,2,0,0,135,FC Barcelona,2026-11-26
+131,1296923,Orian Goren,Central Midfield,17,0,0,0,0,FC Barcelona,2026-11-26
+131,937958,Lamine Yamal,Right Winger,19,13,10,9,1085,FC Barcelona,2026-11-26
+131,503733,Anthony Gordon,Left Winger,25,12,2,5,705,FC Barcelona,2026-11-26
+131,411295,Raphinha,Centre-Forward,29,12,15,3,903,FC Barcelona,2026-11-26
+131,496094,Karim Adeyemi,Right Winger,24,13,2,3,490,FC Barcelona,2026-11-26
+131,363205,Gabriel Jesus,Centre-Forward,29,7,3,1,227,FC Barcelona,2026-11-26
+131,792331,Roony Bardghji,Right Winger,21,0,0,0,0,FC Barcelona,2026-11-26
+131,1105549,Jesse Bisiwu,Left Winger,18,0,0,0,0,FC Barcelona,2026-11-26
+131,1259085,Hamza Abdelkarim,Centre-Forward,18,2,0,0,12,FC Barcelona,2026-11-26
+13,121483,Jan Oblak,Goalkeeper,33,14,0,0,1261,Atlético de Madrid,2026-11-26
+13,242359,Juan Musso,Goalkeeper,32,0,0,0,0,Atlético de Madrid,2026-11-26
+13,895330,Salvi Esquivel,Goalkeeper,21,0,0,0,0,Atlético de Madrid,2026-11-26
+13,844637,Marc Pubill,Centre-Back,23,11,1,0,855,Atlético de Madrid,2026-11-26
+13,355915,Cristian Romero,Centre-Back,28,6,1,0,435,Atlético de Madrid,2026-11-26
+13,404418,Dávid Hancko,Centre-Back,28,14,0,2,1115,Atlético de Madrid,2026-11-26
+13,282411,Marcos Llorente,Right-Back,31,14,0,1,1042,Atlético de Madrid,2026-11-26
+13,193082,Alejandro Grimaldo,Left-Back,31,13,6,2,1121,Atlético de Madrid,2026-11-26
+13,351809,Robin Le Normand,Centre-Back,30,9,1,0,475,Atlético de Madrid,2026-11-26
+13,1460961,Jorge Domínguez,Centre-Back,16,1,0,0,45,Atlético de Madrid,2026-11-26
+13,250845,José María Giménez,Centre-Back,31,2,0,0,35,Atlético de Madrid,2026-11-26
+13,945763,Dani Martínez,Left-Back,22,2,0,0,135,Atlético de Madrid,2026-11-26
+13,1160260,Javier Gil,Centre-Back,20,0,0,0,0,Atlético de Madrid,2026-11-26
+13,1176521,Romeo Hueso,Right-Back,19,0,0,0,0,Atlético de Madrid,2026-11-26
+13,775605,Pablo Barrios,Central Midfield,23,11,0,1,765,Atlético de Madrid,2026-11-26
+13,461496,Morten Hjulmand,Defensive Midfield,27,12,0,0,676,Atlético de Madrid,2026-11-26
+13,557149,Kang-in Lee,Attacking Midfield,25,14,3,1,873,Atlético de Madrid,2026-11-26
+13,961297,Rodrigo Mendoza,Central Midfield,21,7,0,0,185,Atlético de Madrid,2026-11-26
+13,689505,Johnny Cardoso,Central Midfield,25,9,1,1,400,Atlético de Madrid,2026-11-26
+13,889435,Obed Vargas,Central Midfield,21,0,0,0,0,Atlético de Madrid,2026-11-26
+13,74229,Koke,Central Midfield,34,11,0,0,646,Atlético de Madrid,2026-11-26
+13,961086,Jorge Castillo,Central Midfield,20,0,0,0,0,Atlético de Madrid,2026-11-26
+13,576024,Julián Álvarez,Centre-Forward,26,10,2,4,587,Atlético de Madrid,2026-11-26
+13,548111,Álex Baena,Left Winger,25,14,6,4,889,Atlético de Madrid,2026-11-26
+13,406040,Ademola Lookman,Left Winger,29,11,1,0,609,Atlético de Madrid,2026-11-26
+13,742201,Giuliano Simeone,Right Winger,23,14,4,3,1037,Atlético de Madrid,2026-11-26
+13,533738,Jonathan David,Centre-Forward,26,8,3,2,366,Atlético de Madrid,2026-11-26
+13,238407,Alexander Sørloth,Centre-Forward,30,5,0,1,108,Atlético de Madrid,2026-11-26
+13,802046,Arnau Ortiz,Left Winger,25,5,0,0,149,Atlético de Madrid,2026-11-26
+13,1453065,Miguel Cubo,Centre-Forward,18,0,0,0,0,Atlético de Madrid,2026-11-26
+13,618813,Carlos Martín,Right Winger,24,1,0,0,57,Atlético de Madrid,2026-11-26
+1050,712107,Luiz Júnior,Goalkeeper,25,4,0,0,360,Villarreal CF,2026-11-26
+1050,57071,Péter Gulácsi,Goalkeeper,36,9,0,0,810,Villarreal CF,2026-11-26
+1050,709336,Rubén Gómez,Goalkeeper,24,0,0,0,0,Villarreal CF,2026-11-26
+1050,805714,Renato Veiga,Centre-Back,23,12,0,1,1080,Villarreal CF,2026-11-26
+1050,709372,Carlos Romero,Left-Back,25,9,1,0,607,Villarreal CF,2026-11-26
+1050,953901,Santiago Mouriño,Right-Back,24,10,0,0,585,Villarreal CF,2026-11-26
+1050,484988,Logan Costa,Centre-Back,25,3,0,0,263,Villarreal CF,2026-11-26
+1050,985806,Alex Freeman,Right-Back,22,12,1,0,710,Villarreal CF,2026-11-26
+1050,1061336,Pau Navarro,Centre-Back,21,7,0,0,522,Villarreal CF,2026-11-26
+1050,678406,Sergi Cardona,Left-Back,27,8,0,1,536,Villarreal CF,2026-11-26
+1050,480763,Juan Foyth,Centre-Back,28,6,0,0,481,Villarreal CF,2026-11-26
+1050,780630,Willy Kambwala,Centre-Back,22,0,0,0,0,Villarreal CF,2026-11-26
+1050,1340654,César Bonafé,Right-Back,20,0,0,0,0,Villarreal CF,2026-11-26
+1050,485963,Pape Gueye,Central Midfield,27,12,3,0,899,Villarreal CF,2026-11-26
+1050,1453066,Carlos Macià,Central Midfield,18,9,0,1,393,Villarreal CF,2026-11-26
+1050,842420,Nathan Saliba,Central Midfield,22,7,0,0,360,Villarreal CF,2026-11-26
+1050,380598,Santi Comesaña,Central Midfield,30,12,0,0,680,Villarreal CF,2026-11-26
+1050,1249340,Alassane Diatta,Central Midfield,21,0,0,0,0,Villarreal CF,2026-11-26
+1050,1401772,Cheikh Tidiane Thiam,Central Midfield,21,0,0,0,0,Villarreal CF,2026-11-26
+1050,733576,Alberto Moleiro,Left Winger,23,13,2,5,799,Villarreal CF,2026-11-26
+1050,729814,Georges Mikautadze,Centre-Forward,26,13,3,1,750,Villarreal CF,2026-11-26
+1050,709969,Ilias Akhomach,Right Winger,22,9,0,2,388,Villarreal CF,2026-11-26
+1050,638793,Tajon Buchanan,Right Winger,27,11,2,1,711,Villarreal CF,2026-11-26
+1050,972465,Tani Oluwaseyi,Centre-Forward,26,8,1,0,296,Villarreal CF,2026-11-26
+1050,343052,Nicolas Pépé,Right Winger,31,9,2,1,523,Villarreal CF,2026-11-26
+1050,246968,Ayoze Pérez,Centre-Forward,33,13,1,3,663,Villarreal CF,2026-11-26
+1050,177467,Gerard Moreno,Centre-Forward,34,10,2,0,433,Villarreal CF,2026-11-26
+1050,1176512,Joselillo Gaitán,Left Winger,19,0,0,0,0,Villarreal CF,2026-11-26
+1050,1354880,Nízar El Jmili,Left Winger,21,2,0,0,10,Villarreal CF,2026-11-26
+681,212862,Álex Remiro,Goalkeeper,31,12,0,0,1080,Real Sociedad,2026-11-26
+681,668313,Aitor Fraga,Goalkeeper,23,0,0,0,0,Real Sociedad,2026-11-26
+681,625657,Unai Marrero,Goalkeeper,25,1,0,0,90,Real Sociedad,2026-11-26
+681,1018938,Jon Martín,Centre-Back,20,11,1,1,906,Real Sociedad,2026-11-26
+681,910905,Mamadou Sarr,Centre-Back,21,7,0,0,598,Real Sociedad,2026-11-26
+681,661145,Jon Aramburu,Right-Back,24,11,0,0,797,Real Sociedad,2026-11-26
+681,366930,Sergio Gómez,Left-Back,26,13,0,1,972,Real Sociedad,2026-11-26
+681,937955,Héctor Fort,Right-Back,20,7,0,1,232,Real Sociedad,2026-11-26
+681,355628,Igor Zubeldia,Centre-Back,29,9,0,0,623,Real Sociedad,2026-11-26
+681,580560,Jon Pacheco,Centre-Back,25,1,0,0,20,Real Sociedad,2026-11-26
+681,517842,Aihen Muñoz,Left-Back,29,5,0,0,198,Real Sociedad,2026-11-26
+681,964190,Luken Beitia,Centre-Back,22,3,0,0,270,Real Sociedad,2026-11-26
+681,280730,Álvaro Odriozola,Right-Back,30,0,0,0,0,Real Sociedad,2026-11-26
+681,711374,Jon Gorrotxategi,Defensive Midfield,24,10,0,1,490,Real Sociedad,2026-11-26
+681,502722,Luka Sučić,Attacking Midfield,24,12,4,0,958,Real Sociedad,2026-11-26
+681,634431,Beñat Turrientes,Central Midfield,24,8,1,0,420,Real Sociedad,2026-11-26
+681,555143,Arsen Zakharyan,Attacking Midfield,23,6,1,0,84,Real Sociedad,2026-11-26
+681,907813,Pablo Marín,Attacking Midfield,23,1,0,0,66,Real Sociedad,2026-11-26
+681,372246,Carlos Soler,Central Midfield,29,12,1,3,871,Real Sociedad,2026-11-26
+681,378293,Yangel Herrera,Central Midfield,28,9,1,1,512,Real Sociedad,2026-11-26
+681,709215,Mikel Goti,Attacking Midfield,24,0,0,0,0,Real Sociedad,2026-11-26
+681,1354775,Ibai Aguirre,Central Midfield,19,0,0,0,0,Real Sociedad,2026-11-26
+681,979325,Alex Lebarbier,Central Midfield,22,0,0,0,0,Real Sociedad,2026-11-26
+681,351478,Mikel Oyarzabal,Centre-Forward,29,12,3,2,873,Real Sociedad,2026-11-26
+681,660438,Orri Óskarsson,Centre-Forward,22,11,4,0,673,Real Sociedad,2026-11-26
+681,405398,Takefusa Kubo,Right Winger,25,9,1,1,393,Real Sociedad,2026-11-26
+681,616369,Ander Barrenetxea,Left Winger,24,11,2,2,626,Real Sociedad,2026-11-26
+681,225122,Gonçalo Guedes,Left Winger,29,12,3,1,644,Real Sociedad,2026-11-26
+681,1063598,Gorka Carrera,Centre-Forward,21,0,0,0,0,Real Sociedad,2026-11-26
+681,1105810,Job Ochieng,Right Winger,23,9,1,3,313,Real Sociedad,2026-11-26
+681,1201530,Álex Marchal,Left Winger,19,5,0,0,112,Real Sociedad,2026-11-26
+150,417913,Álvaro Valles,Goalkeeper,29,14,0,0,1260,Real Betis Balompié,2026-11-26
+150,341713,Diego Conde,Goalkeeper,28,0,0,0,0,Real Betis Balompié,2026-11-26
+150,1225038,Manu González,Goalkeeper,19,0,0,0,0,Real Betis Balompié,2026-11-26
+150,1009925,Álvaro de Pablo,Goalkeeper,24,0,0,0,0,Real Betis Balompié,2026-11-26
+150,735568,Natan,Centre-Back,25,12,1,0,1080,Real Betis Balompié,2026-11-26
+150,985383,Valentín Gómez,Centre-Back,23,5,1,0,438,Real Betis Balompié,2026-11-26
+150,341264,Fran García,Left-Back,27,12,0,1,976,Real Betis Balompié,2026-11-26
+150,933908,Ángel Ortiz,Right-Back,22,5,0,0,233,Real Betis Balompié,2026-11-26
+150,374139,Junior Firpo,Left-Back,30,3,0,0,194,Real Betis Balompié,2026-11-26
+150,246291,Diego Llorente,Centre-Back,33,5,1,0,377,Real Betis Balompié,2026-11-26
+150,191217,Héctor Bellerín,Right-Back,31,13,0,1,1000,Real Betis Balompié,2026-11-26
+150,99922,Marc Bartra,Centre-Back,35,10,3,0,715,Real Betis Balompié,2026-11-26
+150,898350,Facundo Bernal,Defensive Midfield,23,8,0,0,468,Real Betis Balompié,2026-11-26
+150,907559,Nelson Deossa,Central Midfield,26,14,0,1,477,Real Betis Balompié,2026-11-26
+150,357885,Pablo Fornals,Central Midfield,30,13,1,1,957,Real Betis Balompié,2026-11-26
+150,348795,Giovani Lo Celso,Attacking Midfield,30,3,0,1,92,Real Betis Balompié,2026-11-26
+150,319745,Dani Ceballos,Central Midfield,30,8,0,1,258,Real Betis Balompié,2026-11-26
+150,261503,Álvaro Fidalgo,Central Midfield,29,4,0,0,66,Real Betis Balompié,2026-11-26
+150,336869,Marc Roca,Defensive Midfield,30,11,0,1,956,Real Betis Balompié,2026-11-26
+150,85288,Isco,Attacking Midfield,34,13,2,2,794,Real Betis Balompié,2026-11-26
+150,632741,Iker Losada,Attacking Midfield,25,0,0,0,0,Real Betis Balompié,2026-11-26
+150,602105,Antony,Right Winger,26,13,1,0,842,Real Betis Balompié,2026-11-26
+150,724520,Abde Ezzalzouli,Left Winger,24,11,3,0,843,Real Betis Balompié,2026-11-26
+150,552655,Troy Parrott,Centre-Forward,24,11,1,1,442,Real Betis Balompié,2026-11-26
+150,459463,Cucho Hernández,Centre-Forward,27,10,2,2,652,Real Betis Balompié,2026-11-26
+150,961087,Pablo García,Right Winger,20,3,1,0,51,Real Betis Balompié,2026-11-26
+150,461617,Rodrigo Riquelme,Left Winger,26,12,3,1,490,Real Betis Balompié,2026-11-26
+150,378139,Aitor Ruibal,Right Winger,30,4,0,0,125,Real Betis Balompié,2026-11-26
+150,1335870,José Antonio Morante,Right Winger,19,3,1,0,40,Real Betis Balompié,2026-11-26
+621,262396,Unai Simón,Goalkeeper,29,13,0,0,1170,Athletic Bilbao,2026-11-26
+621,834483,Álex Padilla,Goalkeeper,23,0,0,0,0,Athletic Bilbao,2026-11-26
+621,524000,Dani Vivian,Centre-Back,27,3,0,0,270,Athletic Bilbao,2026-11-26
+621,176553,Aymeric Laporte,Centre-Back,32,12,0,0,1000,Athletic Bilbao,2026-11-26
+621,591916,Aitor Paredes,Centre-Back,26,8,2,0,578,Athletic Bilbao,2026-11-26
+621,488626,Jesús Areso,Right-Back,27,6,0,0,371,Athletic Bilbao,2026-11-26
+621,834487,Hugo Rincón,Right-Back,23,9,1,0,706,Athletic Bilbao,2026-11-26
+621,710671,Adama Boiro,Left-Back,24,1,0,0,20,Athletic Bilbao,2026-11-26
+621,926766,Johaneko Louis-Jean,Left-Back,22,10,0,0,284,Athletic Bilbao,2026-11-26
+621,1124051,Iker Monreal,Centre-Back,21,0,0,0,0,Athletic Bilbao,2026-11-26
+621,61812,Yuri Berchiche,Left-Back,36,11,1,0,903,Athletic Bilbao,2026-11-26
+621,255488,Yeray Álvarez,Centre-Back,31,8,0,1,497,Athletic Bilbao,2026-11-26
+621,834485,Unai Egiluz,Centre-Back,24,0,0,0,0,Athletic Bilbao,2026-11-26
+621,571020,Oihan Sancet,Attacking Midfield,26,10,2,0,688,Athletic Bilbao,2026-11-26
+621,938729,Mikel Jauregizar,Central Midfield,23,7,0,0,302,Athletic Bilbao,2026-11-26
+621,625047,Beñat Prados,Central Midfield,25,5,0,0,110,Athletic Bilbao,2026-11-26
+621,1056966,Peio Canales,Attacking Midfield,21,11,0,0,708,Athletic Bilbao,2026-11-26
+621,834491,Alejandro Rego,Central Midfield,23,5,0,0,81,Athletic Bilbao,2026-11-26
+621,709214,Beñat Gerenabarrena,Central Midfield,23,11,0,0,738,Athletic Bilbao,2026-11-26
+621,1312698,Selton Sánchez,Central Midfield,19,0,0,0,0,Athletic Bilbao,2026-11-26
+621,126751,Iñigo Ruiz de Galarreta,Central Midfield,33,11,0,1,548,Athletic Bilbao,2026-11-26
+621,709187,Nico Williams,Left Winger,24,12,3,3,796,Athletic Bilbao,2026-11-26
+621,255508,Iñaki Williams,Centre-Forward,32,13,3,3,945,Athletic Bilbao,2026-11-26
+621,563137,Robert Navarro,Right Winger,24,11,2,0,685,Athletic Bilbao,2026-11-26
+621,340205,Gorka Guruzeta,Centre-Forward,30,5,0,0,183,Athletic Bilbao,2026-11-26
+621,338425,Álex Berenguer,Left Winger,31,13,5,4,892,Athletic Bilbao,2026-11-26
+621,671649,Álvaro Djaló,Left Winger,27,1,0,0,9,Athletic Bilbao,2026-11-26
+621,1054934,Maroan Sannadi,Centre-Forward,25,7,0,1,255,Athletic Bilbao,2026-11-26
+621,668183,Nico Serrano,Right Winger,23,1,0,0,4,Athletic Bilbao,2026-11-26
+621,1460533,Christian Imga,Left Winger,17,1,0,0,22,Athletic Bilbao,2026-11-26
+621,1056973,Txus Vizcay,Centre-Forward,21,2,0,0,10,Athletic Bilbao,2026-11-26
+940,303657,Ionuț Radu,Goalkeeper,29,13,0,0,1170,Celta de Vigo,2026-11-26
+940,336077,Altay Bayındır,Goalkeeper,28,0,0,0,0,Celta de Vigo,2026-11-26
+940,297194,Iván Villar,Goalkeeper,29,0,0,0,0,Celta de Vigo,2026-11-26
+940,1076815,Javi Rodríguez,Centre-Back,23,9,1,1,636,Celta de Vigo,2026-11-26
+940,545647,Sergio Carreira,Right-Back,26,13,0,0,796,Celta de Vigo,2026-11-26
+940,939374,Yoel Lago,Centre-Back,22,12,0,0,1035,Celta de Vigo,2026-11-26
+940,652331,Javi Rueda,Right-Back,24,13,0,0,727,Celta de Vigo,2026-11-26
+940,258987,Carl Starfelt,Centre-Back,31,3,1,0,218,Celta de Vigo,2026-11-26
+940,1182738,Abdoulaye Faye,Centre-Back,22,1,0,0,45,Celta de Vigo,2026-11-26
+940,532389,Sebastián Cáceres,Centre-Back,27,5,0,0,408,Celta de Vigo,2026-11-26
+940,626953,Álvaro Núñez,Right-Back,26,4,0,0,354,Celta de Vigo,2026-11-26
+940,448628,Javi Galán,Left-Back,32,11,0,0,574,Celta de Vigo,2026-11-26
+940,112515,Marcos Alonso,Centre-Back,35,10,0,0,784,Celta de Vigo,2026-11-26
+940,941853,Quique Ribes,Centre-Back,22,0,0,0,0,Celta de Vigo,2026-11-26
+940,617074,Ilaix Moriba,Central Midfield,23,13,1,0,987,Celta de Vigo,2026-11-26
+940,892932,Miguel Román,Central Midfield,23,7,1,2,579,Celta de Vigo,2026-11-26
+940,217144,Aleix Febas,Central Midfield,30,7,0,0,489,Celta de Vigo,2026-11-26
+940,1293040,Andrés Antañón,Central Midfield,19,3,0,0,147,Celta de Vigo,2026-11-26
+940,1262787,Hugo Burcio,Central Midfield,20,7,0,0,201,Celta de Vigo,2026-11-26
+940,764859,Williot Swedberg,Left Winger,22,12,0,1,516,Celta de Vigo,2026-11-26
+940,599231,Ferran Jutglà,Right Winger,27,12,2,1,688,Celta de Vigo,2026-11-26
+940,892929,Hugo Álvarez,Left Winger,23,11,0,2,662,Celta de Vigo,2026-11-26
+940,960571,Jones El-Abdellaoui,Right Winger,20,3,0,0,153,Celta de Vigo,2026-11-26
+940,593837,Couhaib Driouech,Left Winger,24,8,0,0,266,Celta de Vigo,2026-11-26
+940,905997,Pablo Durán,Centre-Forward,25,10,3,0,587,Celta de Vigo,2026-11-26
+940,707279,Hugo González,Right Winger,23,7,1,2,350,Celta de Vigo,2026-11-26
+940,278359,Borja Iglesias,Centre-Forward,33,3,0,0,78,Celta de Vigo,2026-11-26
+940,72047,Iago Aspas,Centre-Forward,39,11,1,1,381,Celta de Vigo,2026-11-26
+940,1064465,Ángel Arcos,Left Winger,20,0,0,0,0,Celta de Vigo,2026-11-26
+368,124419,Odysseas Vlachodimos,Goalkeeper,32,13,0,0,1170,Sevilla FC,2026-11-26
+368,1055220,Fran González,Goalkeeper,21,0,0,0,0,Sevilla FC,2026-11-26
+368,833884,Rafa Romero,Goalkeeper,23,0,0,0,0,Sevilla FC,2026-11-26
+368,766583,Kike Salas,Centre-Back,24,11,2,0,988,Sevilla FC,2026-11-26
+368,1032280,Oso,Left-Back,23,2,1,1,156,Sevilla FC,2026-11-26
+368,711625,José Ángel Carmona,Right-Back,24,5,0,0,85,Sevilla FC,2026-11-26
+368,719999,Andrés Castrín,Centre-Back,23,12,0,0,946,Sevilla FC,2026-11-26
+368,768380,Arouna Sangante,Centre-Back,24,5,0,0,356,Sevilla FC,2026-11-26
+368,385105,Gabriel Suazo,Left-Back,29,13,0,0,1167,Sevilla FC,2026-11-26
+368,390688,Juan Iglesias,Right-Back,28,13,1,0,1152,Sevilla FC,2026-11-26
+368,439022,Marcão,Centre-Back,30,0,0,0,0,Sevilla FC,2026-11-26
+368,945753,Julio Díaz,Left-Back,21,6,0,0,104,Sevilla FC,2026-11-26
+368,155025,Fábio Cardoso,Centre-Back,32,0,0,0,0,Sevilla FC,2026-11-26
+368,803003,Iker Muñoz,Centre-Back,22,0,0,0,0,Sevilla FC,2026-11-26
+368,1306889,Manuel Ángel Castillo,Left-Back,18,0,0,0,0,Sevilla FC,2026-11-26
+368,866608,Tamiou Kpebane,Right-Back,20,0,0,0,0,Sevilla FC,2026-11-26
+368,569384,Lucien Agoumé,Defensive Midfield,24,13,0,0,1146,Sevilla FC,2026-11-26
+368,569598,Youssouf Fofana,Central Midfield,27,10,1,3,798,Sevilla FC,2026-11-26
+368,405564,Giorgi Kochorashvili,Central Midfield,27,8,0,1,307,Sevilla FC,2026-11-26
+368,1236856,Nico Guillén,Central Midfield,18,2,0,0,90,Sevilla FC,2026-11-26
+368,289257,Jon Guridi,Central Midfield,31,9,1,0,414,Sevilla FC,2026-11-26
+368,766723,Manu Bueno,Central Midfield,22,5,1,0,143,Sevilla FC,2026-11-26
+368,1056935,Edu Altozano,Central Midfield,20,0,0,0,0,Sevilla FC,2026-11-26
+368,1186228,Jesús Cruz,Central Midfield,19,0,0,0,0,Sevilla FC,2026-11-26
+368,345886,Rubén Vargas,Left Winger,28,6,0,0,241,Sevilla FC,2026-11-26
+368,655012,Lucas Stassin,Centre-Forward,21,8,1,1,541,Sevilla FC,2026-11-26
+368,479648,Félix Correia,Left Winger,25,9,2,2,670,Sevilla FC,2026-11-26
+368,783373,Robbie Ure,Centre-Forward,22,13,1,3,603,Sevilla FC,2026-11-26
+368,1064105,Miguel Sierra,Right Winger,22,8,2,1,565,Sevilla FC,2026-11-26
+368,687609,Isaac Romero,Centre-Forward,26,11,3,2,426,Sevilla FC,2026-11-26
+368,500067,Chidera Ejuke,Left Winger,28,11,1,0,478,Sevilla FC,2026-11-26
+368,357628,Alfon González,Left Winger,27,5,0,0,65,Sevilla FC,2026-11-26
+368,639733,Peque Fernández,Second Striker,24,5,1,0,224,Sevilla FC,2026-11-26
+368,934420,Ibra Sow,Centre-Forward,19,0,0,0,0,Sevilla FC,2026-11-26
+368,1309812,Marc Scuri,Right Winger,21,0,0,0,0,Sevilla FC,2026-11-26
+1049,790669,Kayne van Oevelen,Goalkeeper,23,0,0,0,0,Valencia CF,2026-11-26
+1049,165467,Stole Dimitrievski,Goalkeeper,32,13,0,0,1170,Valencia CF,2026-11-26
+1049,398131,Cristian Rivero,Goalkeeper,28,0,0,0,0,Valencia CF,2026-11-26
+1049,826224,Arnau Martínez,Right-Back,23,9,0,0,473,Valencia CF,2026-11-26
+1049,707274,César Tárrega,Centre-Back,24,10,0,0,780,Valencia CF,2026-11-26
+1049,420196,Justin de Haas,Centre-Back,26,7,0,1,503,Valencia CF,2026-11-26
+1049,520840,José Copete,Centre-Back,27,1,1,0,73,Valencia CF,2026-11-26
+1049,221322,José Gayà,Left-Back,31,10,0,0,794,Valencia CF,2026-11-26
+1049,623024,Jesús Vázquez,Left-Back,23,10,0,0,362,Valencia CF,2026-11-26
+1049,251876,Pablo Maffeo,Right-Back,29,12,0,0,797,Valencia CF,2026-11-26
+1049,346289,Mouctar Diakhaby,Centre-Back,29,7,0,0,351,Valencia CF,2026-11-26
+1049,834463,Iker Córdoba,Centre-Back,21,3,0,0,102,Valencia CF,2026-11-26
+1049,170472,Dimitri Foulquier,Right-Back,33,0,0,0,0,Valencia CF,2026-11-26
+1049,1063331,Marcos Navarro,Left-Back,22,0,0,0,0,Valencia CF,2026-11-26
+1049,1364998,Rodrigo Gamón,Right-Back,18,0,0,0,0,Valencia CF,2026-11-26
+1049,1141157,Alejandro Panach,Centre-Back,20,0,0,0,0,Valencia CF,2026-11-26
+1049,834764,Javi Guerra,Central Midfield,23,13,0,3,1063,Valencia CF,2026-11-26
+1049,565822,Harvey Elliott,Attacking Midfield,23,6,0,0,152,Valencia CF,2026-11-26
+1049,328480,Pepelu,Defensive Midfield,28,13,1,0,1108,Valencia CF,2026-11-26
+1049,394236,Filip Ugrinic,Central Midfield,27,13,0,0,644,Valencia CF,2026-11-26
+1049,375382,André Almeida,Attacking Midfield,26,0,0,0,0,Valencia CF,2026-11-26
+1049,1515724,Aarón Mayol,Central Midfield,18,5,1,0,355,Valencia CF,2026-11-26
+1049,342385,Guido Rodríguez,Defensive Midfield,32,10,0,0,819,Valencia CF,2026-11-26
+1049,410427,Aliou Dieng,Defensive Midfield,29,7,0,0,239,Valencia CF,2026-11-26
+1049,1066208,Jaume Durá,Attacking Midfield,18,0,0,0,0,Valencia CF,2026-11-26
+1049,573775,Hugo Duro,Centre-Forward,27,11,0,1,422,Valencia CF,2026-11-26
+1049,617081,Diego López,Right Winger,24,0,0,0,0,Valencia CF,2026-11-26
+1049,948169,Ryunosuke Sato,Left Winger,20,5,0,0,297,Valencia CF,2026-11-26
+1049,337715,Umar Sadiq,Centre-Forward,29,6,2,0,329,Valencia CF,2026-11-26
+1049,1009766,David Otorbi,Right Winger,19,9,1,0,345,Valencia CF,2026-11-26
+1049,355861,Arnaut Danjuma,Left Winger,29,12,0,1,929,Valencia CF,2026-11-26
+1049,278837,Luis Rioja,Right Winger,33,9,1,0,455,Valencia CF,2026-11-26
+1049,413262,Dani Raba,Second Striker,31,6,1,1,257,Valencia CF,2026-11-26
+1049,251845,Sergi Canós,Left Winger,29,0,0,0,0,Valencia CF,2026-11-26
+1049,1254646,Aimar Blázquez,Centre-Forward,20,2,0,0,39,Valencia CF,2026-11-26
+714,94308,Marko Dmitrović,Goalkeeper,34,7,0,0,630,RCD Espanyol Barcelona,2026-11-26
+714,628487,Ángel Fortuño,Goalkeeper,25,6,0,0,540,RCD Espanyol Barcelona,2026-11-26
+714,1141128,Llorenç Serred,Goalkeeper,21,0,0,0,0,RCD Espanyol Barcelona,2026-11-26
+714,822331,Omar El Hilali,Right-Back,23,12,0,1,1065,RCD Espanyol Barcelona,2026-11-26
+714,514285,Quilindschy Hartman,Left-Back,25,7,0,0,494,RCD Espanyol Barcelona,2026-11-26
+714,371856,Vanja Drkusic,Centre-Back,27,7,0,0,362,RCD Espanyol Barcelona,2026-11-26
+714,692070,Clemens Riedel,Centre-Back,23,9,0,0,633,RCD Espanyol Barcelona,2026-11-26
+714,338285,Unai Núñez,Centre-Back,29,8,0,0,455,RCD Espanyol Barcelona,2026-11-26
+714,289255,Andoni Gorosabel,Right-Back,30,0,0,0,0,RCD Espanyol Barcelona,2026-11-26
+714,1204959,Roger Hinojo,Left-Back,21,11,0,0,760,RCD Espanyol Barcelona,2026-11-26
+714,102423,Leandro Cabrera,Centre-Back,35,10,1,0,900,RCD Espanyol Barcelona,2026-11-26
+714,1258838,José Ángel López,Right-Back,20,2,0,0,119,RCD Espanyol Barcelona,2026-11-26
+714,1154003,Adama Timera,Centre-Back,21,0,0,0,0,RCD Espanyol Barcelona,2026-11-26
+714,625651,Urko González de Zárate,Defensive Midfield,25,9,0,0,480,RCD Espanyol Barcelona,2026-11-26
+714,1086636,Gabriel Moscardo,Defensive Midfield,21,8,0,0,229,RCD Espanyol Barcelona,2026-11-26
+714,412045,Pol Lozano,Central Midfield,27,9,0,0,513,RCD Espanyol Barcelona,2026-11-26
+714,946279,Javi Hernández,Attacking Midfield,22,13,0,7,907,RCD Espanyol Barcelona,2026-11-26
+714,506248,Edu Expósito,Central Midfield,30,12,1,0,971,RCD Espanyol Barcelona,2026-11-26
+714,633111,Álex Calatrava,Attacking Midfield,26,11,1,0,570,RCD Espanyol Barcelona,2026-11-26
+714,1178721,Rafel Bauzà,Central Midfield,21,6,0,1,233,RCD Espanyol Barcelona,2026-11-26
+714,720518,Roberto Fernández,Centre-Forward,24,13,7,0,1137,RCD Espanyol Barcelona,2026-11-26
+714,647435,Tyrhys Dolan,Right Winger,24,10,1,1,640,RCD Espanyol Barcelona,2026-11-26
+714,713644,Bryan Zaragoza,Left Winger,25,9,1,1,457,RCD Espanyol Barcelona,2026-11-26
+714,408471,Javi Puado,Left Winger,28,4,0,0,40,RCD Espanyol Barcelona,2026-11-26
+714,628498,Jofre Carreras,Right Winger,25,3,0,0,18,RCD Espanyol Barcelona,2026-11-26
+714,961948,Marcos Fernández,Centre-Forward,23,10,1,1,244,RCD Espanyol Barcelona,2026-11-26
+714,225593,Pere Milla,Left Winger,34,8,0,0,212,RCD Espanyol Barcelona,2026-11-26
+714,93936,Kike García,Centre-Forward,37,0,0,0,0,RCD Espanyol Barcelona,2026-11-26
+714,1348356,Jan Peries,Second Striker,19,1,0,0,13,RCD Espanyol Barcelona,2026-11-26
+714,1552930,Víctor Mullerat,Left Winger,19,0,0,0,0,RCD Espanyol Barcelona,2026-11-26
+714,1455732,Alejandro Santiago,Right Winger,19,3,0,0,249,RCD Espanyol Barcelona,2026-11-26
+714,1064843,Makar Kotovshchikov,Centre-Forward,18,0,0,0,0,RCD Espanyol Barcelona,2026-11-26
+897,562742,Leo Román,Goalkeeper,26,13,0,0,1170,Deportivo A Coruña,2026-11-26
+897,453704,Álvaro Ferllo,Goalkeeper,28,0,0,0,0,Deportivo A Coruña,2026-11-26
+897,126746,Germán Parreño,Goalkeeper,33,0,0,0,0,Deportivo A Coruña,2026-11-26
+897,250845,José María Giménez,Centre-Back,31,10,0,0,824,Deportivo A Coruña,2026-11-26
+897,1177033,Bright Ede,Centre-Back,19,6,0,0,461,Deportivo A Coruña,2026-11-26
+897,458777,Giacomo Quagliata,Left-Back,26,13,0,0,1054,Deportivo A Coruña,2026-11-26
+897,277179,Angeliño,Left-Back,29,2,0,0,69,Deportivo A Coruña,2026-11-26
+897,743379,Lucas Noubi,Centre-Back,21,6,0,0,540,Deportivo A Coruña,2026-11-26
+897,466807,Adrià Altimira,Right-Back,25,9,0,0,571,Deportivo A Coruña,2026-11-26
+897,857949,Dani Barcia,Centre-Back,23,0,0,0,0,Deportivo A Coruña,2026-11-26
+897,400104,Miguel Loureiro,Right-Back,30,9,0,0,560,Deportivo A Coruña,2026-11-26
+897,388542,Arnau Comas,Centre-Back,26,0,0,0,0,Deportivo A Coruña,2026-11-26
+897,184767,Ximo Navarro,Right-Back,36,10,0,0,698,Deportivo A Coruña,2026-11-26
+897,636695,Marc Casadó,Defensive Midfield,23,5,0,0,228,Deportivo A Coruña,2026-11-26
+897,707450,Lorenzo Amatucci,Defensive Midfield,22,11,0,1,866,Deportivo A Coruña,2026-11-26
+897,856274,Jonathan Asp Jensen,Attacking Midfield,20,9,0,0,282,Deportivo A Coruña,2026-11-26
+897,568148,Mario Soriano,Attacking Midfield,24,13,2,2,1000,Deportivo A Coruña,2026-11-26
+897,596899,Riki Rodríguez,Central Midfield,29,10,0,1,418,Deportivo A Coruña,2026-11-26
+897,590687,Diego Villares,Central Midfield,30,7,1,0,364,Deportivo A Coruña,2026-11-26
+897,1309177,Noé Carrillo,Central Midfield,19,0,0,0,0,Deportivo A Coruña,2026-11-26
+897,738477,Teun Gijselhart,Central Midfield,21,1,0,0,26,Deportivo A Coruña,2026-11-26
+897,941115,Rubén López,Central Midfield,22,0,0,0,0,Deportivo A Coruña,2026-11-26
+897,942988,Yayo González,Central Midfield,22,0,0,0,0,Deportivo A Coruña,2026-11-26
+897,636385,Yeremay Hernández,Left Winger,23,12,1,1,622,Deportivo A Coruña,2026-11-26
+897,741256,David Mella,Right Winger,21,7,0,0,376,Deportivo A Coruña,2026-11-26
+897,1299392,Bil Nsongo,Centre-Forward,22,13,2,1,869,Deportivo A Coruña,2026-11-26
+897,204103,Adama Traoré,Right Winger,30,10,0,0,313,Deportivo A Coruña,2026-11-26
+897,58864,Pierre-Emerick Aubameyang,Centre-Forward,37,10,5,2,716,Deportivo A Coruña,2026-11-26
+897,519651,Zakaria Eddahchouri,Centre-Forward,26,4,1,0,69,Deportivo A Coruña,2026-11-26
+897,610461,Luismi Cruz,Right Winger,25,13,1,2,730,Deportivo A Coruña,2026-11-26
+897,1064139,Kevin Sánchez,Centre-Forward,21,2,0,0,15,Deportivo A Coruña,2026-11-26
+897,983525,Martín Ochoa,Centre-Forward,21,0,0,0,0,Deportivo A Coruña,2026-11-26
+630,625014,Julen Agirrezabala,Goalkeeper,25,14,0,0,1260,Racing Santander,2026-11-26
+630,1088712,Simon Eriksson,Goalkeeper,20,0,0,0,0,Racing Santander,2026-11-26
+630,1281078,Laro Gómez,Goalkeeper,20,0,0,0,0,Racing Santander,2026-11-26
+630,919515,Jeanuël Belocian,Centre-Back,21,10,1,0,845,Racing Santander,2026-11-26
+630,1262996,Jorge Salinas,Left-Back,19,13,0,2,1077,Racing Santander,2026-11-26
+630,251878,Aarón Martín,Left-Back,29,7,0,0,246,Racing Santander,2026-11-26
+630,825199,Facundo González,Centre-Back,23,6,0,0,247,Racing Santander,2026-11-26
+630,1082581,Pedro Felipe,Centre-Back,22,8,0,0,386,Racing Santander,2026-11-26
+630,396161,Manu Hernando,Centre-Back,28,5,0,0,397,Racing Santander,2026-11-26
+630,629511,Pablo Ramón,Centre-Back,25,12,0,1,937,Racing Santander,2026-11-26
+630,636116,Álvaro Mantilla,Right-Back,26,10,0,1,812,Racing Santander,2026-11-26
+630,741577,Carlos Sánchez,Centre-Back,21,0,0,0,0,Racing Santander,2026-11-26
+630,1494543,Hugo Pérez,Right-Back,19,1,0,0,29,Racing Santander,2026-11-26
+630,936981,Gustavo Puerta,Central Midfield,23,3,0,0,268,Racing Santander,2026-11-26
+630,876298,Matteo Prati,Defensive Midfield,22,11,0,0,834,Racing Santander,2026-11-26
+630,375382,André Almeida,Attacking Midfield,26,10,0,1,294,Racing Santander,2026-11-26
+630,1393961,Sergio Martínez,Central Midfield,19,2,1,0,114,Racing Santander,2026-11-26
+630,66106,Sergio Canales,Attacking Midfield,35,14,2,1,1033,Racing Santander,2026-11-26
+630,341278,Iván Martín,Central Midfield,27,12,1,0,969,Racing Santander,2026-11-26
+630,933795,Maguette Gueye,Defensive Midfield,23,7,1,0,154,Racing Santander,2026-11-26
+630,522730,Íñigo Sainz-Maza,Central Midfield,28,4,0,0,122,Racing Santander,2026-11-26
+630,1106911,Diego Díaz,Attacking Midfield,21,1,0,0,13,Racing Santander,2026-11-26
+630,1447654,Andrés Vallecillo,Central Midfield,20,1,0,0,1,Racing Santander,2026-11-26
+630,1060527,Jorge Castellanos,Attacking Midfield,21,0,0,0,0,Racing Santander,2026-11-26
+630,1144904,Hugo Martín,Attacking Midfield,22,0,0,0,0,Racing Santander,2026-11-26
+630,1153105,Yassir Zabiri,Centre-Forward,21,14,12,1,980,Racing Santander,2026-11-26
+630,531277,Andrés Martín,Right Winger,27,6,1,0,380,Racing Santander,2026-11-26
+630,961087,Pablo García,Right Winger,20,10,3,0,394,Racing Santander,2026-11-26
+630,335216,Iñigo Vicente,Left Winger,28,14,0,4,1146,Racing Santander,2026-11-26
+630,502682,Giorgi Guliashvili,Left Winger,25,7,0,0,90,Racing Santander,2026-11-26
+630,1179482,Iker Luque,Right Winger,21,8,1,1,507,Racing Santander,2026-11-26
+630,251897,Asier Villalibre,Centre-Forward,29,9,0,1,268,Racing Santander,2026-11-26
+630,461631,Juan Carlos Arana,Centre-Forward,26,3,0,0,62,Racing Santander,2026-11-26
+367,275218,Augusto Batalla,Goalkeeper,30,2,0,0,150,Rayo Vallecano,2026-11-26
+367,256339,Emil Audero,Goalkeeper,29,9,0,0,810,Rayo Vallecano,2026-11-26
+367,397676,Dani Cárdenas,Goalkeeper,29,3,0,0,210,Rayo Vallecano,2026-11-26
+367,1322790,Adrián Molina,Goalkeeper,21,0,0,0,0,Rayo Vallecano,2026-11-26
+367,527966,Andrei Rațiu,Right-Back,28,10,1,1,900,Rayo Vallecano,2026-11-26
+367,497663,Mujaid Sadick,Centre-Back,26,8,0,0,585,Rayo Vallecano,2026-11-26
+367,371371,Marash Kumbulla,Centre-Back,26,0,0,0,0,Rayo Vallecano,2026-11-26
+367,501418,Adrià Pedrosa,Left-Back,28,11,1,1,808,Rayo Vallecano,2026-11-26
+367,457931,Luiz Felipe,Centre-Back,29,0,0,0,0,Rayo Vallecano,2026-11-26
+367,765467,Jozhua Vertrouwd,Centre-Back,22,5,0,0,191,Rayo Vallecano,2026-11-26
+367,127108,Florian Lejeune,Centre-Back,35,13,0,0,1170,Rayo Vallecano,2026-11-26
+367,85295,Iván Balliu,Right-Back,34,8,0,0,343,Rayo Vallecano,2026-11-26
+367,692208,Pelayo Fernández,Centre-Back,23,2,0,0,67,Rayo Vallecano,2026-11-26
+367,948254,Marco de las Sías,Right-Back,20,0,0,0,0,Rayo Vallecano,2026-11-26
+367,1384902,Sergio Lozano,Centre-Back,20,0,0,0,0,Rayo Vallecano,2026-11-26
+367,363057,Pedro Díaz,Central Midfield,28,12,0,0,638,Rayo Vallecano,2026-11-26
+367,362086,Isi Palazón,Attacking Midfield,31,8,0,1,353,Rayo Vallecano,2026-11-26
+367,192009,Unai López,Central Midfield,31,13,1,3,1054,Rayo Vallecano,2026-11-26
+367,517753,Óscar Valentín,Central Midfield,32,10,0,0,471,Rayo Vallecano,2026-11-26
+367,525578,Pathé Ciss,Central Midfield,32,12,0,0,1080,Rayo Vallecano,2026-11-26
+367,560483,Randy Nteka,Attacking Midfield,28,6,0,0,242,Rayo Vallecano,2026-11-26
+367,1368893,Gnangoro Bouare,Central Midfield,22,10,0,1,336,Rayo Vallecano,2026-11-26
+367,945500,Rayane Belaid,Attacking Midfield,21,1,0,0,23,Rayo Vallecano,2026-11-26
+367,1384911,Samu Becerra,Central Midfield,20,0,0,0,0,Rayo Vallecano,2026-11-26
+367,1429733,Marco Román,Central Midfield,20,0,0,0,0,Rayo Vallecano,2026-11-26
+367,455181,Jorge de Frutos,Right Winger,29,11,3,2,843,Rayo Vallecano,2026-11-26
+367,505674,Sergio Camello,Centre-Forward,25,13,7,2,909,Rayo Vallecano,2026-11-26
+367,560417,Alemão,Centre-Forward,28,11,0,0,208,Rayo Vallecano,2026-11-26
+367,419067,Giorgi Tsitaishvili,Right Winger,26,10,0,0,492,Rayo Vallecano,2026-11-26
+367,622988,Fran Pérez,Right Winger,24,6,0,0,152,Rayo Vallecano,2026-11-26
+367,257062,Álvaro García,Left Winger,34,12,3,2,830,Rayo Vallecano,2026-11-26
+367,162038,Raúl de Tomás,Centre-Forward,32,0,0,0,0,Rayo Vallecano,2026-11-26
+367,1409625,Iván Alonso,Right Winger,20,0,0,0,0,Rayo Vallecano,2026-11-26
+3709,226012,David Soria,Goalkeeper,33,13,0,0,1170,Getafe CF,2026-11-26
+3709,339079,Jiri Letacek,Goalkeeper,27,0,0,0,0,Getafe CF,2026-11-26
+3709,1298885,Diego Ferrer,Goalkeeper,19,0,0,0,0,Getafe CF,2026-11-26
+3709,1063329,Andrés García,Right-Back,23,12,0,2,883,Getafe CF,2026-11-26
+3709,741142,Zaid Romero,Centre-Back,26,8,0,0,644,Getafe CF,2026-11-26
+3709,559979,Abdel Abqar,Centre-Back,27,4,0,0,202,Getafe CF,2026-11-26
+3709,138927,Daniel Carvajal,Right-Back,34,4,0,0,350,Getafe CF,2026-11-26
+3709,1268764,Davinchi,Left-Back,19,8,0,0,186,Getafe CF,2026-11-26
+3709,898352,Sebastián Boselli,Centre-Back,22,9,0,0,335,Getafe CF,2026-11-26
+3709,262939,Johan Mojica,Left-Back,34,11,0,0,901,Getafe CF,2026-11-26
+3709,221150,Dakonam Djené,Centre-Back,34,12,0,0,984,Getafe CF,2026-11-26
+3709,655456,Saba Sazonov,Centre-Back,24,6,0,0,156,Getafe CF,2026-11-26
+3709,1305564,Jean Ives Valou,Centre-Back,20,5,0,0,287,Getafe CF,2026-11-26
+3709,76467,Kiko Femenía,Right-Back,35,9,0,0,377,Getafe CF,2026-11-26
+3709,1064092,Curro Burgos,Right-Back,22,0,0,0,0,Getafe CF,2026-11-26
+3709,1094415,Mohamed Hamdoune,Centre-Back,22,0,0,0,0,Getafe CF,2026-11-26
+3709,1630608,Bafode Gassama,Centre-Back,18,0,0,0,0,Getafe CF,2026-11-26
+3709,948273,Mario Martín,Defensive Midfield,22,9,0,0,622,Getafe CF,2026-11-26
+3709,289592,Orel Mangala,Defensive Midfield,28,10,1,0,772,Getafe CF,2026-11-26
+3709,783396,Ramón Terrats,Central Midfield,26,12,1,0,899,Getafe CF,2026-11-26
+3709,632930,Francho Serrano,Central Midfield,25,11,0,1,652,Getafe CF,2026-11-26
+3709,74294,Nemanja Gudelj,Defensive Midfield,35,10,0,0,824,Getafe CF,2026-11-26
+3709,1255616,Alberto Risco,Attacking Midfield,21,4,0,0,59,Getafe CF,2026-11-26
+3709,1343439,Óscar López,Central Midfield,20,2,0,0,10,Getafe CF,2026-11-26
+3709,956517,Jesús Martínez,Central Midfield,22,0,0,0,0,Getafe CF,2026-11-26
+3709,1570053,Mady Macalou,Central Midfield,19,0,0,0,0,Getafe CF,2026-11-26
+3709,640109,Martín Satriano,Centre-Forward,25,13,3,2,976,Getafe CF,2026-11-26
+3709,1124005,Christantus Uche,Centre-Forward,23,0,0,0,0,Getafe CF,2026-11-26
+3709,633306,Iván Azón,Centre-Forward,23,9,1,1,492,Getafe CF,2026-11-26
+3709,251106,Enes Ünal,Centre-Forward,29,12,2,1,899,Getafe CF,2026-11-26
+3709,298976,Borja Mayoral,Centre-Forward,29,5,0,0,50,Getafe CF,2026-11-26
+3709,126737,Juanmi,Left Winger,33,0,0,0,0,Getafe CF,2026-11-26
+3709,1000135,Joselu Pérez,Centre-Forward,22,1,0,0,6,Getafe CF,2026-11-26
+3709,1570620,Ebrahima Drammeh,Left Winger,19,0,0,0,0,Getafe CF,2026-11-26
+3709,1569484,Moha Achraf,Right Winger,20,0,0,0,0,Getafe CF,2026-11-26
+3709,1498792,Ibrahima Danfakha,Attack,17,0,0,0,0,Getafe CF,2026-11-26
+3368,128969,Mathew Ryan,Goalkeeper,34,14,0,0,1260,Levante UD,2026-11-26
+3368,617059,Pablo Campos,Goalkeeper,24,0,0,0,0,Levante UD,2026-11-26
+3368,939445,Álex Primo,Goalkeeper,22,0,0,0,0,Levante UD,2026-11-26
+3368,1478875,Igor Galdin,Goalkeeper,16,0,0,0,0,Levante UD,2026-11-26
+3368,1077670,Axel Tape,Centre-Back,19,1,0,0,28,Levante UD,2026-11-26
+3368,618809,Manu Sánchez,Left-Back,26,11,0,0,937,Levante UD,2026-11-26
+3368,341263,Adrián Dela,Centre-Back,27,12,2,0,945,Levante UD,2026-11-26
+3368,1476132,Marc Santos,Left-Back,16,5,0,0,172,Levante UD,2026-11-26
+3368,1167696,Ifeanyi Ndukwe,Centre-Back,18,8,1,0,541,Levante UD,2026-11-26
+3368,129674,Jeremy Toljan,Right-Back,32,12,0,1,634,Levante UD,2026-11-26
+3368,1371830,Nacho Pérez,Right-Back,18,13,1,0,785,Levante UD,2026-11-26
+3368,80293,Aïssa Mandi,Centre-Back,35,12,0,0,1053,Levante UD,2026-11-26
+3368,1063333,Jorge Cabello,Centre-Back,22,0,0,0,0,Levante UD,2026-11-26
+3368,1476968,Huseini Nakoha,Centre-Back,20,0,0,0,0,Levante UD,2026-11-26
+3368,668179,Carlos Álvarez,Attacking Midfield,23,1,0,0,45,Levante UD,2026-11-26
+3368,707222,Enzo Bardeli,Central Midfield,25,8,1,1,489,Levante UD,2026-11-26
+3368,892221,Hugo Sotelo,Central Midfield,22,5,0,0,144,Levante UD,2026-11-26
+3368,625660,Jon Ander Olasagasti,Central Midfield,26,14,1,2,1156,Levante UD,2026-11-26
+3368,293388,Oriol Rey,Defensive Midfield,28,13,0,1,821,Levante UD,2026-11-26
+3368,945709,Dani Requena,Central Midfield,22,11,2,1,733,Levante UD,2026-11-26
+3368,1530635,Manel Usedo,Central Midfield,19,0,0,0,0,Levante UD,2026-11-26
+3368,1063335,Alberto Calatrava,Central Midfield,21,0,0,0,0,Levante UD,2026-11-26
+3368,846254,Petar Ratkov,Centre-Forward,23,8,0,1,286,Levante UD,2026-11-26
+3368,1038950,Karl Etta Eyong,Centre-Forward,23,9,1,1,253,Levante UD,2026-11-26
+3368,628886,Iván Romero,Centre-Forward,25,14,4,0,981,Levante UD,2026-11-26
+3368,1127730,Thiago Fernández,Left Winger,22,12,0,1,886,Levante UD,2026-11-26
+3368,1063340,Kareem Tunde,Right Winger,21,1,0,0,14,Levante UD,2026-11-26
+3368,557057,Roger Brugué,Left Winger,30,13,5,1,1026,Levante UD,2026-11-26
+3368,1299566,Yanis Musuayi,Centre-Forward,19,5,0,0,125,Levante UD,2026-11-26
+3368,1232057,Paco Cortés,Left Winger,19,6,0,0,80,Levante UD,2026-11-26
+3368,590690,Víctor García,Right Winger,29,12,0,0,471,Levante UD,2026-11-26
+331,248738,Sergio Herrera,Goalkeeper,33,7,0,0,630,CA Osasuna,2026-11-26
+331,118997,Aitor Fernández,Goalkeeper,35,6,0,0,540,CA Osasuna,2026-11-26
+331,929864,Rafa Fernández,Goalkeeper,22,0,0,0,0,CA Osasuna,2026-11-26
+331,1242163,Mikel Bermejo,Goalkeeper,17,0,0,0,0,CA Osasuna,2026-11-26
+331,541555,Enzo Boyomo,Centre-Back,25,8,0,0,651,CA Osasuna,2026-11-26
+331,555500,Jorge Herrando,Centre-Back,25,3,0,0,187,CA Osasuna,2026-11-26
+331,658115,Abel Bretones,Left-Back,26,12,0,0,979,CA Osasuna,2026-11-26
+331,441170,Valentin Rosier,Right-Back,30,6,0,1,451,CA Osasuna,2026-11-26
+331,1149188,Rockson Yeboah,Centre-Back,22,3,0,0,210,CA Osasuna,2026-11-26
+331,449796,Alejandro Catena,Centre-Back,32,12,1,1,1080,CA Osasuna,2026-11-26
+331,1065442,Iñigo Arguibide,Right-Back,21,11,0,0,666,CA Osasuna,2026-11-26
+331,249513,Diego Rico,Left-Back,33,3,0,0,191,CA Osasuna,2026-11-26
+331,1065454,Unai Santos,Centre-Back,21,3,0,0,208,CA Osasuna,2026-11-26
+331,634131,Aimar Oroz,Attacking Midfield,25,4,0,0,216,CA Osasuna,2026-11-26
+331,552425,Jon Moncayola,Central Midfield,28,13,0,0,972,CA Osasuna,2026-11-26
+331,213670,Lucas Torró,Defensive Midfield,32,10,0,0,525,CA Osasuna,2026-11-26
+331,710677,Iker Muñoz,Defensive Midfield,24,11,0,0,674,CA Osasuna,2026-11-26
+331,1038512,Asier Osambela,Central Midfield,22,11,1,0,437,CA Osasuna,2026-11-26
+331,175449,Moi Gómez,Attacking Midfield,32,10,0,2,716,CA Osasuna,2026-11-26
+331,1065440,Mauro Echegoyen,Central Midfield,21,1,0,0,27,CA Osasuna,2026-11-26
+331,353399,Romain Del Castillo,Right Winger,30,2,0,0,35,CA Osasuna,2026-11-26
+331,628621,Jonathan Dubasin,Right Winger,26,12,0,0,499,CA Osasuna,2026-11-26
+331,624942,Raúl Moro,Left Winger,23,10,0,0,373,CA Osasuna,2026-11-26
+331,631002,Raúl García,Centre-Forward,26,13,1,1,490,CA Osasuna,2026-11-26
+331,46413,Ante Budimir,Centre-Forward,35,13,9,0,1016,CA Osasuna,2026-11-26
+331,213260,Rubén García,Right Winger,33,13,0,1,773,CA Osasuna,2026-11-26
+331,298575,Kike Barja,Right Winger,29,10,1,0,324,CA Osasuna,2026-11-26
+331,1066213,Asier Bonel,Centre-Forward,18,0,0,0,0,CA Osasuna,2026-11-26
+1531,618801,Alejandro Iturbe,Goalkeeper,23,0,0,0,0,Elche CF,2026-11-26
+1531,144128,Matías Dituro,Goalkeeper,39,14,0,0,1257,Elche CF,2026-11-26
+1531,452483,David Affengruber,Centre-Back,25,3,0,0,270,Elche CF,2026-11-26
+1531,962125,Buba Sangaré,Right-Back,19,12,2,0,958,Elche CF,2026-11-26
+1531,661136,Kevin Lomónaco,Centre-Back,24,0,0,0,0,Elche CF,2026-11-26
+1531,919538,Roy Revivo,Left-Back,23,11,1,3,869,Elche CF,2026-11-26
+1531,495625,Víctor Chust,Centre-Back,26,14,0,1,1257,Elche CF,2026-11-26
+1531,705813,Rubén Sánchez,Right-Back,25,7,0,0,298,Elche CF,2026-11-26
+1531,1060456,Matia Barzic,Centre-Back,22,2,0,0,22,Elche CF,2026-11-26
+1531,435493,Bambo Diaby,Centre-Back,28,0,0,0,0,Elche CF,2026-11-26
+1531,203043,Pedro Bigas,Centre-Back,36,6,0,0,211,Elche CF,2026-11-26
+1531,1466272,Álvaro Padilla,Left-Back,20,1,0,0,9,Elche CF,2026-11-26
+1531,983989,Facundo Buonanotte,Attacking Midfield,21,8,1,1,353,Elche CF,2026-11-26
+1531,549027,Martim Neto,Central Midfield,23,10,1,0,399,Elche CF,2026-11-26
+1531,531404,Marc Aguado,Defensive Midfield,26,6,1,0,375,Elche CF,2026-11-26
+1531,909758,Federico Redondo,Defensive Midfield,23,11,1,0,829,Elche CF,2026-11-26
+1531,1250522,Javi Morcillo,Central Midfield,20,12,0,0,922,Elche CF,2026-11-26
+1531,398163,Gonzalo Villar,Central Midfield,28,13,0,1,1011,Elche CF,2026-11-26
+1531,205562,Thomas Lemar,Attacking Midfield,31,9,1,1,457,Elche CF,2026-11-26
+1531,548188,Germán Valera,Left Winger,24,14,2,2,1156,Elche CF,2026-11-26
+1531,296783,Ezequiel Ponce,Centre-Forward,29,4,0,0,123,Elche CF,2026-11-26
+1531,627294,Fer Niño,Centre-Forward,26,14,6,0,961,Elche CF,2026-11-26
+1531,912392,Lucas Cepeda,Left Winger,24,14,0,2,678,Elche CF,2026-11-26
+1531,342048,Grady Diangana,Right Winger,28,4,0,0,83,Elche CF,2026-11-26
+1531,339816,Tete Morente,Left Winger,29,13,0,3,552,Elche CF,2026-11-26
+1531,991773,Abiel Osorio,Centre-Forward,24,11,1,0,390,Elche CF,2026-11-26
+1531,706947,Yago Santiago,Left Winger,23,0,0,0,0,Elche CF,2026-11-26
+1531,1064506,Adam Boayar,Second Striker,21,0,0,0,0,Elche CF,2026-11-26
+1531,1064538,Ali Houary,Second Striker,21,5,0,0,246,Elche CF,2026-11-26
+1531,1226602,Umaru Konaré,Centre-Forward,22,1,0,0,21,Elche CF,2026-11-26
+1531,1064543,Nordin Al-Lal,Right Winger,21,0,0,0,0,Elche CF,2026-11-26
+1531,277533,Josan,Right Winger,36,4,0,1,36,Elche CF,2026-11-26
+1108,298197,Antonio Sivera,Goalkeeper,30,13,0,1,1170,Deportivo Alavés,2026-11-26
+1108,1063990,Grégoire Swiderski,Goalkeeper,21,0,0,0,0,Deportivo Alavés,2026-11-26
+1108,608382,Adrián Rodríguez,Goalkeeper,25,0,0,0,0,Deportivo Alavés,2026-11-26
+1108,948253,Rubén Montero,Goalkeeper,21,0,0,0,0,Deportivo Alavés,2026-11-26
+1108,741289,Youssef Enríquez,Left-Back,21,10,0,0,380,Deportivo Alavés,2026-11-26
+1108,581326,Ville Koski,Centre-Back,24,13,1,0,1089,Deportivo Alavés,2026-11-26
+1108,860992,Nicolás Valentini,Centre-Back,25,8,0,0,541,Deportivo Alavés,2026-11-26
+1108,533568,Nahuel Tenaglia,Right-Back,30,13,1,0,1125,Deportivo Alavés,2026-11-26
+1108,175446,Jonny Otto,Right-Back,32,11,0,0,847,Deportivo Alavés,2026-11-26
+1108,694509,Moussa Diarra,Centre-Back,26,0,0,0,0,Deportivo Alavés,2026-11-26
+1108,668276,Hugo Novoa,Right-Back,23,4,1,0,101,Deportivo Alavés,2026-11-26
+1108,941155,Xanet Oláiz,Centre-Back,21,2,0,0,20,Deportivo Alavés,2026-11-26
+1108,533354,Facundo Garcés,Centre-Back,27,0,0,0,0,Deportivo Alavés,2026-11-26
+1108,495621,Antonio Blanco,Defensive Midfield,26,12,0,1,934,Deportivo Alavés,2026-11-26
+1108,785353,Pablo Ibáñez,Central Midfield,28,13,1,0,1051,Deportivo Alavés,2026-11-26
+1108,465967,Ander Guevara,Central Midfield,29,8,0,0,288,Deportivo Alavés,2026-11-26
+1108,284854,Carles Aleñá,Central Midfield,28,8,0,1,222,Deportivo Alavés,2026-11-26
+1108,165007,Denis Suárez,Attacking Midfield,32,11,1,0,567,Deportivo Alavés,2026-11-26
+1108,431190,Carlos Protesoni,Defensive Midfield,28,6,0,0,240,Deportivo Alavés,2026-11-26
+1108,1054931,Selu Diallo,Central Midfield,23,0,0,0,0,Deportivo Alavés,2026-11-26
+1108,721660,Mikel Rodriguez,Central Midfield,24,3,1,0,149,Deportivo Alavés,2026-11-26
+1108,302371,Toni Martínez,Centre-Forward,29,12,0,1,694,Deportivo Alavés,2026-11-26
+1108,1124136,Ángel Pérez,Right Winger,24,12,1,4,845,Deportivo Alavés,2026-11-26
+1108,334222,Lucas Boyé,Centre-Forward,30,12,6,1,977,Deportivo Alavés,2026-11-26
+1108,634427,Miguel Rodríguez,Right Winger,23,3,0,0,11,Deportivo Alavés,2026-11-26
+1108,718034,Abde Rebbach,Left Winger,28,13,0,0,948,Deportivo Alavés,2026-11-26
+1108,935232,Aitor Mañas,Centre-Forward,23,9,1,0,156,Deportivo Alavés,2026-11-26
+1108,225020,Mariano Díaz,Centre-Forward,33,13,4,4,489,Deportivo Alavés,2026-11-26
+1108,1427912,Izei Hernández,Left Winger,19,0,0,0,0,Deportivo Alavés,2026-11-26
+1084,129478,Alfonso Herrero,Goalkeeper,32,14,0,0,1260,Málaga CF,2026-11-26
+1084,1004298,Carlos López,Goalkeeper,22,0,0,0,0,Málaga CF,2026-11-26
+1084,646749,Andrés Céspedes,Goalkeeper,22,0,0,0,0,Málaga CF,2026-11-26
+1084,938146,Adam Aznou,Left-Back,20,5,0,0,295,Málaga CF,2026-11-26
+1084,819590,José Salinas,Left-Back,26,11,0,0,580,Málaga CF,2026-11-26
+1084,357884,Fernando Calero,Centre-Back,31,4,0,0,333,Málaga CF,2026-11-26
+1084,635930,Diego Murillo,Centre-Back,25,2,0,0,180,Málaga CF,2026-11-26
+1084,461843,Juan Berrocal,Centre-Back,27,3,0,0,105,Málaga CF,2026-11-26
+1084,1064717,Rafita Garrido,Right-Back,22,12,0,2,946,Málaga CF,2026-11-26
+1084,776703,Carlos Puga,Right-Back,26,12,0,0,715,Málaga CF,2026-11-26
+1084,897521,Ángel Recio,Centre-Back,23,12,0,0,1080,Málaga CF,2026-11-26
+1084,251046,Einar Galilea,Centre-Back,32,9,0,0,721,Málaga CF,2026-11-26
+1084,398056,Álex Pastor,Centre-Back,27,2,0,0,135,Málaga CF,2026-11-26
+1084,945754,Óscar González,Left-Back,22,0,0,0,0,Málaga CF,2026-11-26
+1084,468066,Jens Cajuste,Defensive Midfield,27,4,1,0,89,Málaga CF,2026-11-26
+1084,1078436,Izan Merino,Central Midfield,20,9,0,0,548,Málaga CF,2026-11-26
+1084,568835,Pablo Martínez,Central Midfield,28,10,1,2,608,Málaga CF,2026-11-26
+1084,960562,Dani Lorenzo,Attacking Midfield,23,13,0,0,864,Málaga CF,2026-11-26
+1084,623524,Carlos Dotor,Central Midfield,25,12,2,0,898,Málaga CF,2026-11-26
+1084,1057394,Rafa Rodríguez,Attacking Midfield,23,10,0,0,353,Málaga CF,2026-11-26
+1084,1109577,Aarón Ochoa,Attacking Midfield,19,0,0,0,0,Málaga CF,2026-11-26
+1084,567222,Ramón Enríquez,Central Midfield,25,13,0,1,432,Málaga CF,2026-11-26
+1084,1417873,Joseph Otu,Central Midfield,21,0,0,0,0,Málaga CF,2026-11-26
+1084,780817,Chupe,Centre-Forward,22,14,1,0,935,Málaga CF,2026-11-26
+1084,635939,David Larrubia,Right Winger,24,14,0,1,1121,Málaga CF,2026-11-26
+1084,396334,Joaquín Muñoz,Left Winger,27,12,0,0,617,Málaga CF,2026-11-26
+1084,926849,Adrián Niño,Centre-Forward,22,10,7,1,640,Málaga CF,2026-11-26
+1084,585700,Juan Cruz,Left Winger,26,9,0,1,263,Málaga CF,2026-11-26
+1084,625654,Julen Lobete,Left Winger,26,1,0,0,5,Málaga CF,2026-11-26
+1084,376589,Eneko Jauregi,Centre-Forward,30,3,0,0,59,Málaga CF,2026-11-26
+1084,667996,Haitam Abaida,Right Winger,24,3,0,0,41,Málaga CF,2026-11-26
+1084,1456298,Juani Fernández,Right Winger,19,1,0,0,11,Málaga CF,2026-11-26
