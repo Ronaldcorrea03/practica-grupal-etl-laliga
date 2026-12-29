@@ -15,6 +15,20 @@ execute:
 jupyter: python3
 ---
 
+```{=html}
+<style>
+.cell-output-display .quarto-figure {
+  max-width: 100%;
+}
+.cell-output-display img {
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin: 0 auto;
+}
+</style>
+```
+
 # Práctica de ETL: Producción ofensiva en LaLiga 2026-27
 
 ## 1. Introducción
@@ -391,7 +405,7 @@ Los gráficos de este apartado muestran lo ocurrido en **LaLiga 2026-27** con lo
 #### 1. ¿Qué equipos logran equilibrar ataque y defensa frente a los que sufren en ambas áreas?
 ```{python}
 #| fig-align: center
-#| out-width: "78%"
+#| out-width: "100%"
 import numpy as np               # Cálculo de distancias y comprobación de choques entre etiquetas
 import matplotlib.pyplot as plt  # Personalización de ejes, líneas de corte, recuadros y anotaciones
 import seaborn as sns            # Gráfico de dispersión categórico por perfil táctico
@@ -415,7 +429,7 @@ equipos_plot["Perfil"] = equipos_plot.apply(clasificar_perfil, axis=1)
 
 # 2. Configurar estilo Seaborn y dibujar los puntos coloreados por perfil táctico
 sns.set_style("whitegrid")
-fig, ax = plt.subplots(figsize=(8.2, 4.35), dpi=110)
+fig, ax = plt.subplots(figsize=(8.0, 5.0), dpi=100)
 
 paleta_perfiles = {
     "Equipos completos": "#2f855a",
@@ -444,7 +458,7 @@ ax.invert_yaxis()
 # Ampliar márgenes para dejar espacio libre a los 4 carteles de las esquinas y a los 20 nombres
 x_min, x_max = equipos_plot["GF_partido"].min(), equipos_plot["GF_partido"].max()
 y_min, y_max = equipos_plot["GC_partido"].min(), equipos_plot["GC_partido"].max()
-ax.set_xlim(x_min - 0.38, x_max + 0.62)
+ax.set_xlim(x_min - 0.38, x_max + 0.66)
 ax.set_ylim(y_max + 0.32, max(0.45, y_min - 0.28))
 
 # 4. Colocar las 20 etiquetas comprobando el ancho real del texto y la posición de todos los puntos
@@ -463,7 +477,7 @@ for _, fila in equipos_plot.sort_values(["GC_partido", "GF_partido"]).iterrows()
     px, py = fila["GF_partido"], fila["GC_partido"]
     nombre = fila["Equipo"]
     ancho_txt = len(nombre) * 0.029
-    alto_txt = 0.088
+    alto_txt = 0.085
 
     elegido = None
     for dx, dy in candidatos:
@@ -493,7 +507,7 @@ for _, fila in equipos_plot.sort_values(["GC_partido", "GF_partido"]).iterrows()
         nombre,
         xy=(px, py),
         xytext=(tx, ty),
-        fontsize=7.0,
+        fontsize=7.2,
         ha=alineacion,
         va="center",
         color="#1a202c",
@@ -502,10 +516,10 @@ for _, fila in equipos_plot.sort_values(["GC_partido", "GF_partido"]).iterrows()
         zorder=5,
     )
 # 5. Añadir las etiquetas de los 4 cuadrantes en las esquinas
-ax.text(0.985, 0.98, "EQUIPOS COMPLETOS\n(Marcan mucho y encajan poco)", transform=ax.transAxes, ha="right", va="top", fontsize=7.0, fontweight="bold", color="#276749", bbox=dict(boxstyle="round,pad=0.26", facecolor="#f0fff4", edgecolor="#9ae6b4"))
-ax.text(0.015, 0.98, "BLOQUES DEFENSIVOS\n(Encajan poco, les cuesta marcar)", transform=ax.transAxes, ha="left", va="top", fontsize=7.0, fontweight="bold", color="#2b6cb0", bbox=dict(boxstyle="round,pad=0.26", facecolor="#ebf8ff", edgecolor="#90cdf4"))
-ax.text(0.985, 0.02, "EQUIPOS DE IDA Y VUELTA\n(Mucho gol a favor y en contra)", transform=ax.transAxes, ha="right", va="bottom", fontsize=7.0, fontweight="bold", color="#c05621", bbox=dict(boxstyle="round,pad=0.26", facecolor="#fffaf0", edgecolor="#fbd38d"))
-ax.text(0.015, 0.02, "SUFREN EN AMBAS ÁREAS\n(Marcan poco y encajan mucho)", transform=ax.transAxes, ha="left", va="bottom", fontsize=7.0, fontweight="bold", color="#c53030", bbox=dict(boxstyle="round,pad=0.26", facecolor="#fff5f5", edgecolor="#feb2b2"))
+ax.text(0.985, 0.98, "EQUIPOS COMPLETOS\n(Marcan mucho y encajan poco)", transform=ax.transAxes, ha="right", va="top", fontsize=7.2, fontweight="bold", color="#276749", bbox=dict(boxstyle="round,pad=0.26", facecolor="#f0fff4", edgecolor="#9ae6b4"))
+ax.text(0.015, 0.98, "BLOQUES DEFENSIVOS\n(Encajan poco, les cuesta marcar)", transform=ax.transAxes, ha="left", va="top", fontsize=7.2, fontweight="bold", color="#2b6cb0", bbox=dict(boxstyle="round,pad=0.26", facecolor="#ebf8ff", edgecolor="#90cdf4"))
+ax.text(0.985, 0.02, "EQUIPOS DE IDA Y VUELTA\n(Mucho gol a favor y en contra)", transform=ax.transAxes, ha="right", va="bottom", fontsize=7.2, fontweight="bold", color="#c05621", bbox=dict(boxstyle="round,pad=0.26", facecolor="#fffaf0", edgecolor="#fbd38d"))
+ax.text(0.015, 0.02, "SUFREN EN AMBAS ÁREAS\n(Marcan poco y encajan mucho)", transform=ax.transAxes, ha="left", va="bottom", fontsize=7.2, fontweight="bold", color="#c53030", bbox=dict(boxstyle="round,pad=0.26", facecolor="#fff5f5", edgecolor="#feb2b2"))
 
 # 6. Personalizar títulos, ejes y leyenda superior fuera del recuadro
 ax.set_xlabel("Goles marcados por partido (GF_partido)", fontsize=9.2)
@@ -646,7 +660,7 @@ fig.show(config={"responsive": True})
 #### 3. ¿Cómo ha evolucionado el promedio de goles reales frente a los goles esperados (xG) jornada a jornada?
 ```{python}
 #| fig-align: center
-#| out-width: "78%"
+#| out-width: "100%"
 import numpy as np               # Agrupación correlativa de los partidos en jornadas de 10 encuentros
 import matplotlib.pyplot as plt  # Gráfico de líneas doble 
 
@@ -662,7 +676,7 @@ evo_jornada = partidos_ord.groupby("Jornada", as_index=False).agg(
     Media_xG=("xG_partido", "mean"),
 )
 # 2. Crear figura y ejes con tamaño ajustado para pantalla de portátil
-fig, ax = plt.subplots(figsize=(8.2, 3.85), dpi=110)
+fig, ax = plt.subplots(figsize=(8.0, 4.4), dpi=100)
 
 ax.plot(
     evo_jornada["Jornada"],
@@ -692,10 +706,11 @@ for _, fila in evo_jornada.iterrows():
     offset_g = 0.15 if g >= xg else -0.18
     offset_xg = 0.15 if xg > g else -0.18
 
-    ax.text(j, g + offset_g, f"{g:.2f}", ha="center", va="center", fontsize=7.4, fontweight="bold", color="steelblue", bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.85), zorder=6)
-    ax.text(j, xg + offset_xg, f"{xg:.2f}", ha="center", va="center", fontsize=7.4, fontweight="bold", color="crimson", bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.85), zorder=6)
+    ax.text(j, g + offset_g, f"{g:.2f}", ha="center", va="center", fontsize=7.5, fontweight="bold", color="steelblue", bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.85), zorder=6)
+    ax.text(j, xg + offset_xg, f"{xg:.2f}", ha="center", va="center", fontsize=7.5, fontweight="bold", color="crimson", bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.85), zorder=6)
 
 # 4. Personalizar ejes, título, leyenda y rejilla
+ax.set_xlim(0.5, 13.5)
 ax.set_ylim(evo_jornada[["Media_Goles", "Media_xG"]].min().min() - 0.40, evo_jornada[["Media_Goles", "Media_xG"]].max().max() + 0.40)
 ax.set_xticks(evo_jornada["Jornada"])
 ax.set_xlabel("Jornada disputada", fontsize=9.2)
@@ -714,7 +729,7 @@ plt.show()
 #### 4. ¿Qué equipos mantienen o aumentan su promedio de goles reales marcados fuera de casa frente a los que caen lejos de su estadio?
 ```{python}
 #| fig-align: center
-#| out-width: "78%"
+#| out-width: "100%"
 import matplotlib.pyplot as plt  # Gráfico de mancuernas (dumbbell) con control de segmentos y etiquetas
 
 # 1. Calcular el promedio de goles reales marcados (GF) por partido como Local y Visitante
@@ -730,7 +745,7 @@ local_vis["Dif_Visitante"] = local_vis["Visitante"] - local_vis["Local"]
 local_vis = local_vis.sort_values("Dif_Visitante", ascending=True).reset_index(drop=True)
 
 # 3. Crear figura y ejes con tamaño ajustado para pantalla de portátil
-fig, ax = plt.subplots(figsize=(8.3, 4.65), dpi=110)
+fig, ax = plt.subplots(figsize=(8.0, 5.4), dpi=100)
 
 # 4. Dibujar las líneas de unión diferenciando los equipos que marcan más fuera que en casa
 for idx, fila in local_vis.iterrows():
@@ -772,16 +787,16 @@ for idx, fila in local_vis.iterrows():
 
 # 7. Configurar ejes, márgenes dinámicos y leyenda sin cuadrícula de fondo
 x_min = max(-0.25, local_vis[["Local", "Visitante"]].min().min() - 0.35)
-x_max = local_vis[["Local", "Visitante"]].max().max() + 0.45
+x_max = local_vis[["Local", "Visitante"]].max().max() + 0.52
 
 ax.set_yticks(local_vis.index)
 ax.set_yticklabels(local_vis["Equipo"], fontsize=7.8)
 ax.set_xlim(x_min, x_max)
 ax.set_xlabel("Goles reales marcados por partido (GF medio)", fontsize=9.2)
 ax.set_ylabel("Equipo", fontsize=9.2)
-ax.set_title("Efecto estadio: promedio de goles reales en casa frente a fuera de casa", fontsize=10.5, fontweight="bold", pad=24)
+ax.set_title("Efecto estadio: promedio de goles reales en casa frente a fuera de casa", fontsize=10.3, fontweight="bold", pad=24)
 ax.tick_params(axis="x", labelsize=8.2)
-ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.005), ncol=3, frameon=True, fontsize=7.5)
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.005), ncol=3, frameon=True, fontsize=7.2)
 ax.grid(False)
 plt.tight_layout()
 plt.show()
